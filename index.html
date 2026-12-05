@@ -102,7 +102,7 @@
     /* skills, then projects, education and interests */
     .more{padding-top:0}
     .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,40px)}
-    h3.k{font-size:17px;margin:0 0 6px;color:var(--a)}
+    h2.k,h3.k{font-size:17px;line-height:inherit;letter-spacing:normal;margin:0 0 6px;color:var(--a)}
     .inline{list-style:none;padding:0}
     .inline li{display:inline;margin:0}
     .inline li+li::before{content:"\00a0· ";color:var(--m)}
@@ -174,7 +174,7 @@
       .job>div:last-child,.earlier>div:last-child{max-width:none}
       .when{font-size:9.5pt}
       .job h3{font-size:12pt}
-      h3.k{font-size:10.5pt;margin-bottom:2pt}
+      h2.k,h3.k{font-size:10.5pt;margin-bottom:2pt}
       li{margin:2pt 0}
       .skills,.row{gap:10pt 16pt}
       .skills>div,.row>div{break-inside:avoid}
@@ -296,11 +296,13 @@
       <div class="row">
         <div>
           <h2>Projects</h2>
-          <ul><li><span>Custom-built PCs and drones.</span></li><li><span>Iceland volcano drone film, 60k+ views.</span></li></ul>
+          <ul><li><span>Custom-built PCs and drones.</span></li><li><span><a href="https://www.youtube.com/shorts/pzuNwGdilf0">Iceland volcano drone film</a>, 60k+ views; more on <a href="https://www.youtube.com/@Abutlerb">YouTube</a>.</span></li></ul>
+          <h2 class="k gap">Certificates and awards</h2>
+          <ul><li><span>Microsoft Excel, Word and PowerPoint (LinkedIn Learning).</span></li><li><span>First aid (Wild About Lapland).</span></li><li><span>Duke of Edinburgh’s Award, Bronze and Silver.</span></li></ul>
         </div>
         <div>
           <h2>Education</h2>
-          <div><p><b><span>BSc Banking and Finance</span></b><br><span>Manchester Metropolitan University, in progress.</span></p><p><b><span>A-levels</span></b><br><span>Economics, Computer Science and Physics.</span></p><p><b><span>EPQ (Extended Project Qualification)</span></b><br><span>The future security of AI and quantum computing.</span></p></div>
+          <div><p><b><span>BSc (Hons) Banking and Finance</span></b><br><span>Manchester Metropolitan University, graduating 2029. Year one covers finance and investment, financial analytics, and banking regulation.</span></p><p><b><span>A-levels</span></b><br><span>Economics, Computer Science and Physics.</span></p><p><b><span>EPQ (Extended Project Qualification)</span></b><br><span>The future security of AI and quantum computing.</span></p></div>
           <p class="note">A-levels and EPQ at St John's School, Marlborough.</p>
         </div>
         <div>
@@ -524,6 +526,9 @@
       const projects = (d.projects || []).map((_, i) =>
         `<li${item('projects.' + i)}>${F('projects.' + i, { rich: true, ph: 'Project' })}</li>`).join('');
 
+      const certs = (d.certificates || []).map((_, i) =>
+        `<li${item('certificates.' + i)}>${F('certificates.' + i, { rich: true, ph: 'Certificate or award' })}</li>`).join('');
+
       return `
   <header class="scene" id="top">
     <div class="acts-wrap"><nav class="in acts" aria-label="CV actions">
@@ -559,9 +564,11 @@
       ${label('skills', 'Skills', { tag: 'h2' })}
       <div class="skills"${list('skills', 'Add skill group', { name: '', items: [''] })}>${skills}</div>
       <div class="row">
-        ${projects || ed ? `<div>
-          ${label('projects', 'Projects', { tag: 'h2' })}
-          <ul${list('projects', 'Add project', '')}>${projects}</ul>
+        ${projects || certs || ed ? `<div>
+          ${projects || ed ? `${label('projects', 'Projects', { tag: 'h2' })}
+          <ul${list('projects', 'Add project', '')}>${projects}</ul>` : ''}
+          ${certs || ed ? `${label('certificates', 'Certificates and awards', { tag: 'h2', cls: 'k gap' })}
+          <ul${list('certificates', 'Add certificate or award', '')}>${certs}</ul>` : ''}
         </div>` : ''}
         <div>
           ${label('education', 'Education', { tag: 'h2' })}

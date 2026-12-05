@@ -98,8 +98,8 @@
   ],
   "education": [
     {
-      "name": "BSc Banking and Finance",
-      "detail": "Manchester Metropolitan University, in progress."
+      "name": "BSc (Hons) Banking and Finance",
+      "detail": "Manchester Metropolitan University, graduating 2029. Year one covers finance and investment, financial analytics, and banking regulation."
     },
     {
       "name": "A-levels",
@@ -113,7 +113,12 @@
   "school": "A-levels and EPQ at St John's School, Marlborough.",
   "projects": [
     "Custom-built PCs and drones.",
-    "Iceland volcano drone film, 60k+ views."
+    "<a href=\"https://www.youtube.com/shorts/pzuNwGdilf0\">Iceland volcano drone film</a>, 60k+ views; more on <a href=\"https://www.youtube.com/@Abutlerb\">YouTube</a>."
+  ],
+  "certificates": [
+    "Microsoft Excel, Word and PowerPoint (LinkedIn Learning).",
+    "First aid (Wild About Lapland).",
+    "Duke of Edinburgh’s Award, Bronze and Silver."
   ],
   "interests": "Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland for hiking, fire-building and skiing.",
   "places": [
@@ -138,6 +143,7 @@
     "education": "Education",
     "projects": "Projects",
     "interests": "Away from work",
-    "places": "Places I’ve been"
+    "places": "Places I’ve been",
+    "certificates": "Certificates and awards"
   }
 }
