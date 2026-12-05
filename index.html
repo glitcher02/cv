@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="dark" />
   <title>Archie Butler · CV</title>
   <meta name="description" content="Archie Butler, developer building bespoke CRM, AI and web tools for luxury travel, and Banking and Finance student at Manchester Metropolitan University. Also an Arctic tour guide, lighting designer and drone filmmaker." />
   <link rel="canonical" href="https://cv.archiebutler.co.uk/" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <meta name="theme-color" content="#172a55" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f1c3b" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0f1c3b" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cv.archiebutler.co.uk/" />
   <meta property="og:title" content="Archie Butler · CV" />
@@ -25,9 +24,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     /* Kaamos: the blue hour of the polar night over Rovaniemi.
-       Night-blue scene up top, snow-white page below, one blue accent. */
+       Dark by default: a moonlit scene over a night page. Print switches to light.
+       The light values in light-dark() are what print uses. */
     :root{
-      color-scheme:light dark;
+      color-scheme:dark;
       --g:light-dark(#f5f7fb,#0c1526);      /* page ground */
       --i:light-dark(#13233f,#e3e9f5);      /* ink */
       --m:light-dark(#53627f,#9eacc8);      /* muted ink */
@@ -42,10 +42,9 @@
       --fell1:light-dark(#d2d8ef,#3b4b77); --fell2:light-dark(#b3bde0,#1d2b4d); --snow1:light-dark(#eef2fb,#2a3962);
       --s-needle:light-dark(#2d3f66,#0f1830); --s-shade:light-dark(#b4bfe1,#53628f); --s-snow:light-dark(#f2f5fc,#a3b1d8);
       --s-ground:light-dark(#aab5da,#16223f); --track:light-dark(#c3cce6,#3a4a75);
-      --aur1:light-dark(#86f5c8,#62f2ac); --aur2:light-dark(#62d9c4,#3fd09e); --aur3:light-dark(#a796ff,#8c7eff); --aur-o:.75;
+      --aur1:light-dark(#86f5c8,#62f2ac); --aur2:light-dark(#62d9c4,#3fd09e); --aur3:light-dark(#a796ff,#8c7eff); --aur-o:1;
       --ed-accent:#7d93d1; --ed-accent-ink:var(--a);
     }
-    @media (prefers-color-scheme:dark){:root{--aur-o:1}}
     *,*::before,*::after{box-sizing:border-box;min-width:0}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--g);color:var(--i);font:17px/1.6 "Albert Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -301,7 +300,7 @@
         </div>
         <div>
           <h2>Education</h2>
-          <div><p><b><span>Banking and Finance, undergraduate</span></b><br><span>Manchester Metropolitan University, in progress.</span></p><p><b><span>A-levels</span></b><br><span>Economics, Computer Science and Physics.</span></p><p><b><span>EPQ (Extended Project Qualification)</span></b><br><span>The future security of AI and quantum computing.</span></p></div>
+          <div><p><b><span>BSc Banking and Finance</span></b><br><span>Manchester Metropolitan University, in progress.</span></p><p><b><span>A-levels</span></b><br><span>Economics, Computer Science and Physics.</span></p><p><b><span>EPQ (Extended Project Qualification)</span></b><br><span>The future security of AI and quantum computing.</span></p></div>
           <p class="note">A-levels and EPQ at St John's School, Marlborough.</p>
         </div>
         <div>
