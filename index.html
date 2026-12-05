@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>Archie Butler · CV</title>
-  <meta name="description" content="Archie Butler, developer building bespoke CRM, AI and web tools for luxury travel. Also an Arctic tour guide, lighting designer and drone filmmaker." />
+  <meta name="description" content="Archie Butler, developer building bespoke CRM, AI and web tools for luxury travel, and Banking and Finance student at Manchester Metropolitan University. Also an Arctic tour guide, lighting designer and drone filmmaker." />
   <link rel="canonical" href="https://cv.archiebutler.co.uk/" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cv.archiebutler.co.uk/" />
   <meta property="og:title" content="Archie Butler · CV" />
-  <meta property="og:description" content="Developer building bespoke CRM, AI and web tools for luxury travel. Also an Arctic tour guide, lighting designer and drone filmmaker." />
+  <meta property="og:description" content="Developer building bespoke CRM, AI and web tools for luxury travel, and Banking and Finance student at Manchester Metropolitan University. Also an Arctic tour guide, lighting designer and drone filmmaker." />
   <meta property="og:image" content="https://cv.archiebutler.co.uk/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -196,11 +196,11 @@
     <div class="acts-wrap"><nav class="in acts" aria-label="CV actions">
       <a class="ghost" href="https://archiebutler.co.uk">Portfolio</a>
       <button type="button" onclick="window.print()">Print / Save as PDF</button>
-      <a class="pri" href="mailto:archie_butler@icloud.com">Email Archie</a>
+      <a class="pri" href="mailto:archie_butler@icloud.com">Email me</a>
     </nav></div>
     <div class="hero band"><div class="in">
       <h1>Archie Butler</h1>
-      <p class="sum">Developer building bespoke CRM, AI and web tools for luxury travel, from itinerary and quoting systems to client and guide apps. Also an Arctic tour guide, lighting designer and drone filmmaker.</p>
+      <p class="sum">Developer building bespoke CRM, AI and web tools for luxury travel, from itinerary and quoting systems to client and guide apps. Banking and Finance student at Manchester Metropolitan University. Also an Arctic tour guide, lighting designer and drone filmmaker.</p>
     </div></div>
     <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <defs>
@@ -456,7 +456,6 @@
       const mail = ` href="mailto:${esc(d.email)}"`;
       const web = ` href="${esc(href(d.website || ''))}"`;
       const call = ` href="${esc(tel(d.phone || ''))}"`;
-      const first = esc(String(d.name || '').trim().split(/\s+/)[0]);
 
       // A contact detail: one tappable link when viewing, label and editable value when editing.
       const cell = (key, lbl, act, attrs, o = {}) => {
@@ -510,7 +509,7 @@
     <div class="acts-wrap"><nav class="in acts" aria-label="CV actions">
       ${d.website ? `<a class="ghost"${web}>Portfolio</a>` : ''}
       <button type="button" onclick="window.print()">Print / Save as PDF</button>
-      ${d.email ? `<a class="pri"${mail}>Email ${first}</a>` : ''}
+      ${d.email ? `<a class="pri"${mail}>Email me</a>` : ''}
     </nav></div>
     <div class="hero band"><div class="in">
       ${F('name', { tag: 'h1', ph: 'Your name' })}
