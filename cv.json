@@ -1,0 +1,108 @@
+{
+  "name": "Archie Butler",
+  "headline": "Developer building bespoke CRM, AI and web tools for luxury travel — from itinerary and quoting systems to client and guide apps. Also an Arctic tour guide, lighting designer and drone filmmaker.",
+  "location": "Marlborough, UK",
+  "email": "archie_butler@icloud.com",
+  "phone": "07419 588849",
+  "website": "https://archiebutler.co.uk",
+  "experience": [
+    {
+      "org": "NoteWorthy",
+      "role": "CRM & Software Developer",
+      "dates": "June 2025 – present",
+      "detail": "Luxury travel · noteworthy.co.uk",
+      "lead": "Started as a Travel & Data Executive; now build the in-house tooling the business runs on.",
+      "points": [
+        "Built a bespoke CRM layer on Salesforce — a drag-and-drop itinerary builder, live quoting with real-time margins, and one-click branded client proposals for web and print.",
+        "Developed booking-and-operations tooling (a traffic-light booking tracker, day notes, publish scheduling) so sales, proposals and operations work from one source of truth.",
+        "Created client- and guide-facing web apps: a magic-link mobile trip app for guests and a guide portal with a bookings dashboard and operational sheets.",
+        "Integrated AI to draft itineraries and proposals, and set up cloud media storage and secure, no-login share links."
+      ]
+    },
+    {
+      "org": "Wild About Lapland",
+      "role": "Arctic Tour Guide",
+      "dates": "November 2025 – April 2026",
+      "detail": "Rovaniemi, Finland",
+      "lead": "",
+      "points": [
+        "Led small groups on Arctic excursions — husky sledding, snowmobiling, snow-shoeing and aurora hunts.",
+        "Responsible for guest safety, briefings and storytelling in extreme cold, and for supporting guests with aurora and wildlife photography.",
+        "Vehicle, equipment and route preparation across changing winter conditions."
+      ]
+    },
+    {
+      "org": "The Swan, Wilton",
+      "role": "Front of House",
+      "dates": "January 2024 – May 2025",
+      "detail": "theswanwilton.com",
+      "lead": "",
+      "points": [
+        "Bar service, orders and food-running in a high-volume village pub.",
+        "Stock, cleanliness and consistently guest-first service."
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "org": "Theatre on the Hill, St John's School",
+      "role": "Lighting Lead",
+      "dates": "2021 – June 2025",
+      "text": "Designed lighting for productions including <em>Les Misérables</em>, trained younger students, and ran rehearsals and shows on ETC desks."
+    },
+    {
+      "org": "Burbage Christmas Tree Sale",
+      "role": "",
+      "dates": "2019 – present",
+      "text": "Set up and trained card payments, delivered trees; the event raises £20k+ annually for the community."
+    },
+    {
+      "org": "Burbage Scout Hut",
+      "role": "Cleaner",
+      "dates": "2022 – 2024",
+      "text": "Weekly cleaning, supplies and key-holder duties."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Software & data",
+      "items": ["Salesforce (LWC & Apex)", "HTML / CSS / JS", "C#", "AI integration", "Cloudflare Workers", "Web & mobile apps", "PC building"]
+    },
+    {
+      "name": "Travel & operations",
+      "items": ["Itinerary design", "Bookings & operations", "Customer service", "Tour guiding", "Full driving licence"]
+    },
+    {
+      "name": "Creative & technical",
+      "items": ["Lighting design (ETC / DMX)", "Drone videography", "Video & photo editing", "DaVinci · Premiere · Lightroom"]
+    }
+  ],
+  "education": [
+    { "name": "A-levels", "detail": "Economics, Computer Science and Physics." },
+    { "name": "EPQ", "detail": "The future security of AI and quantum computing." }
+  ],
+  "school": "St John's School, Marlborough.",
+  "projects": [
+    "Custom-built PCs and drones.",
+    "Iceland volcano drone film — 60k+ views.",
+    "Lighting design for full-school productions."
+  ],
+  "interests": "Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland — aurora photography, hiking, fire-building, dog-sledding, snowmobiling, snow-shoeing and skiing.",
+  "about": "Happiest building something useful — whether that's a CRM that saves a travel team hours, a lighting rig for a full-scale musical, or a drone shot no one else got.",
+  "labels": {
+    "eyebrow": "Curriculum Vitae",
+    "experienceKicker": "Career",
+    "experience": "Experience",
+    "earlier": "Earlier roles",
+    "skillsKicker": "Toolkit",
+    "skills": "Skills",
+    "educationKicker": "Background",
+    "educationSection": "Education & more",
+    "education": "Education",
+    "projects": "Selected projects",
+    "interests": "Interests",
+    "about": "In a line",
+    "contactKicker": "Get in touch",
+    "contact": "Let's talk."
+  }
+}
