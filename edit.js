@@ -42,8 +42,8 @@ document.head.insertAdjacentHTML('beforeend', `<style id="ed-css">
   html.editing body{padding-bottom:110px}
   .editing .reveal{opacity:1!important;transform:none!important}
   .editing [data-k]{outline:1px dashed transparent;outline-offset:3px;border-radius:3px;cursor:text;transition:outline-color .15s}
-  .editing [data-k]:hover{outline-color:rgba(165,133,79,.65)}
-  .editing [data-k]:focus{outline:2px solid #c3a26b;outline-offset:3px}
+  .editing [data-k]:hover{outline-color:color-mix(in srgb,var(--ed-accent,#c3a26b) 70%,transparent)}
+  .editing [data-k]:focus{outline:2px solid var(--ed-accent,#c3a26b);outline-offset:3px}
   .editing [data-k]:empty{display:inline-block;min-width:4ch}
   .editing [data-k]:empty::before{content:attr(data-ph);opacity:.45;font-style:italic}
   .editing [data-item]{position:relative}
@@ -55,21 +55,21 @@ document.head.insertAdjacentHTML('beforeend', `<style id="ed-css">
   .ed-ctl button[disabled]{opacity:.3;cursor:default}
   .chip>.ed-ctl{top:-10px;right:-10px;border-radius:50%}
   .chip>.ed-ctl button{width:20px;height:20px;border-radius:50%;font-size:11px}
-  .ed-add{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:7px 12px;border:1px dashed #c3a26b;border-radius:30px;color:#a5854f;font:600 13px/1 system-ui,sans-serif}
+  .ed-add{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:7px 12px;border:1px dashed var(--ed-accent,#c3a26b);border-radius:30px;color:var(--ed-accent-ink,#a5854f);font:600 13px/1 system-ui,sans-serif}
   .chips>.ed-add{margin-top:0}
-  .ed-add:hover,.ed-add:focus-visible{background:rgba(195,162,107,.14)}
+  .ed-add:hover,.ed-add:focus-visible{background:color-mix(in srgb,var(--ed-accent,#c3a26b) 14%,transparent)}
   li.ed-addli{list-style:none;margin-left:-18px}
   .ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);padding:8px;border-radius:16px;background:#1f1b17;color:#faf6ef;box-shadow:0 10px 30px rgba(0,0,0,.3);font:14px/1.3 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
   .ed-bar button{min-height:38px;padding:0 13px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:inherit}
   .ed-bar button:hover{background:rgba(255,255,255,.2)}
-  .ed-bar button:focus-visible{outline:2px solid #c3a26b;outline-offset:1px}
+  .ed-bar button:focus-visible{outline:2px solid var(--ed-accent,#c3a26b);outline-offset:1px}
   .ed-bar button[disabled]{opacity:.35;cursor:default;background:rgba(255,255,255,.1)}
-  .ed-bar .ed-primary{background:#c3a26b;color:#1f1b17}
-  .ed-bar .ed-primary:hover{background:#d4b47e}
-  .ed-tag{padding:0 8px;font-weight:600;color:#c3a26b}
+  .ed-bar .ed-primary{background:var(--ed-accent,#c3a26b);color:#1f1b17}
+  .ed-bar .ed-primary:hover{filter:brightness(1.08)}
+  .ed-tag{padding:0 8px;font-weight:600;color:var(--ed-accent,#c3a26b)}
   .ed-sep{width:1px;align-self:stretch;margin:4px 2px;background:rgba(255,255,255,.15)}
-  .ed-status{flex:1 1 220px;min-width:0;padding:0 8px;color:rgba(250,246,239,.8)}
-  .ed-status a,.ed-status button.ed-act{all:unset;cursor:pointer;margin-left:8px;color:#c3a26b;font-weight:600;text-decoration:underline}
+  .ed-status{flex:0 1 auto;max-width:44ch;min-width:0;padding:0 8px;color:rgba(250,246,239,.8)}
+  .ed-status a,.ed-status button.ed-act{all:unset;cursor:pointer;margin-left:8px;color:var(--ed-accent,#c3a26b);font-weight:600;text-decoration:underline}
   .ed-status[data-kind=err]{color:#ffb4a0}.ed-status[data-kind=warn]{color:#ffd88a}.ed-status[data-kind=ok]{color:#bfe3c4}
   .ed-link{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:101;display:flex;gap:6px;width:min(460px,calc(100vw - 24px));padding:8px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .ed-link[hidden]{display:none}
@@ -88,7 +88,7 @@ document.head.insertAdjacentHTML('beforeend', `<style id="ed-css">
   .ed-dlg .ed-row span{flex:1}
   .ed-dlg button{min-height:40px;padding:0 16px;border:1px solid #d6cdbd;border-radius:10px;background:#fff;color:#1f1b17}
   .ed-dlg button.ed-primary{background:#1f1b17;border-color:#1f1b17;color:#fff}
-  @media (max-width:1000px){.ed-status{order:-1;flex-basis:100%;padding:4px 6px 6px}}
+  @media (max-width:1000px){.ed-status{order:-1;flex-basis:100%;max-width:none;padding:4px 6px 6px}}
   @media (max-width:640px){.ed-bar{bottom:8px;border-radius:14px;gap:5px}.ed-tag,.ed-sep{display:none}.ed-bar button{padding:0 11px}}
   @media print{.ed-bar,.ed-link,.ed-ctl,.ed-add,.ed-addli,.ed-dlg{display:none!important}.editing [data-k]{outline:none!important}html.editing body{padding-bottom:0}}
 </style>`);

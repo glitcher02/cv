@@ -3,128 +3,125 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>Archie Butler — CV</title>
   <meta name="description" content="Archie Butler — developer building bespoke CRM, AI and web tools for luxury travel. Arctic guide, lighting designer and drone filmmaker." />
-  <meta name="theme-color" content="#16302b" />
+  <meta name="theme-color" content="#172a55" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Kaamos: the blue hour of the polar night over Rovaniemi.
+       Night-blue scene up top, snow-white page below, one blue accent. */
     :root{
-      --ink:#1f1b17;--ink-2:#4a433b;--gold:#c3a26b;--gold-d:#a5854f;--stone:#b9b0a1;
-      --pine:#16302b;--cream:#faf6ef;--cream-2:#f2ece1;--line:#e6ddce;--white:#fff;
-      --serif:"Fraunces","Cormorant Garamond",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+      color-scheme:light dark;
+      --g:light-dark(#f5f7fb,#0c1526);      /* page ground */
+      --i:light-dark(#13233f,#e3e9f5);      /* ink */
+      --m:light-dark(#53627f,#9eacc8);      /* muted ink */
+      --a:light-dark(#27406f,#9fb4e8);      /* accent */
+      --l:light-dark(#d6dceb,#22314d);      /* rules */
+      --night:#172a55; --band:#1f3664; --rose:#f0b6a4;
+      --ed-accent:#7d93d1; --ed-accent-ink:var(--a);
     }
-    *,*::before,*::after{box-sizing:border-box;}
-    html{scroll-behavior:smooth;}
-    body{margin:0;font-family:var(--sans);color:var(--ink-2);background:var(--cream);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;line-height:1.1;}
-    a{color:inherit;}
-    .wrap{max-width:1000px;margin:0 auto;padding-inline:clamp(20px,5vw,48px);}
-    .eyebrow{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin:0 0 14px;}
+    *,*::before,*::after{box-sizing:border-box;min-width:0}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--g);color:var(--i);font:17px/1.6 "Albert Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+    a{color:inherit}
+    h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+    p,li{text-wrap:pretty}
+    .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+    .in{max-width:1240px;margin:0 auto}
+    .loading{padding:120px 24px;text-align:center;color:var(--m)}
 
-    /* top bar */
-    .topbar{position:sticky;top:0;z-index:40;background:rgba(250,246,239,.88);backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--line);}
-    .topbar .row{display:flex;align-items:center;gap:20px;height:64px;max-width:1000px;margin:0 auto;padding-inline:clamp(20px,5vw,48px);}
-    .brand{font-family:var(--serif);font-size:20px;color:var(--ink);text-decoration:none;}
-    .brand b{font-weight:600;}
-    .nav{margin-left:auto;display:flex;align-items:center;gap:22px;}
-    .nav a{font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;transition:color .15s;}
-    .nav a:hover{color:var(--gold-d);}
-    .nav .port{color:var(--gold-d);font-weight:600;}
-    .printbtn{border:1px solid var(--line);background:transparent;color:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600;padding:8px 14px;border-radius:30px;cursor:pointer;}
-    .printbtn:hover{border-color:var(--gold);color:var(--gold-d);}
-    @media(max-width:720px){ .nav a:not(.port){display:none;} }
+    /* scene */
+    .scene{position:relative;background:var(--night);color:#eef2fb;overflow:hidden}
+    .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .acts-wrap{position:absolute;top:0;left:0;right:0;z-index:2;padding:16px max(5vw,16px) 0}
+    .acts{display:flex;justify-content:flex-end;align-items:center;gap:8px 18px;flex-wrap:wrap}
+    .acts a{font-size:15px;text-decoration:none;color:#eef2fb}
+    .acts a:hover{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}
+    .acts button{min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#eef2fb;font:400 15px/1 inherit;cursor:pointer}
+    .acts button:hover{background:rgba(255,255,255,.12)}
+    .acts :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+    .hero{position:relative;z-index:1;min-height:clamp(540px,68vh,680px)}
+    h1{font-weight:600;font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px}
+    .sum{margin:0;max-width:52ch;font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:#dfe5f4}
 
-    /* hero */
-    .hero{background:var(--pine);color:var(--cream);position:relative;overflow:hidden;}
-    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 82% -10%,rgba(195,162,107,.28),transparent 60%);pointer-events:none;}
-    .hero .wrap{position:relative;padding-block:clamp(56px,9vw,92px);}
-    .hero .eyebrow{color:var(--gold);}
-    .hero h1{color:var(--cream);font-size:clamp(44px,8vw,84px);letter-spacing:-.01em;margin:0 0 18px;}
-    .hero .sum{font-size:clamp(17px,2.2vw,21px);max-width:60ch;color:rgba(250,246,239,.85);margin:0;}
-    .hero .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:rgba(250,246,239,.72);}
-    .hero .meta a{color:var(--gold);text-decoration:none;font-weight:500;}
-    .hero .meta>span{display:inline-flex;align-items:center;gap:9px;}
-    .hero .meta>span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);}
+    /* contact strip */
+    .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-bottom:1px solid var(--l)}
+    .strip div{font-size:15px;overflow-wrap:anywhere}
+    .strip span.lbl{display:block;color:var(--m)}
+    .strip a{color:var(--a)}
 
-    /* sections */
-    section{padding-block:clamp(44px,6vw,72px);}
-    section.alt{background:var(--cream-2);}
-    .sec-head{font-size:clamp(26px,4vw,38px);margin-bottom:34px;}
+    /* experience */
+    h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 24px}
+    .job,.earlier{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--l)}
+    .when{font-size:15px;color:var(--m)}
+    .when b{display:block;color:var(--a);font-weight:600;font-variant-numeric:tabular-nums}
+    .when span{display:block}
+    .job h3{font-size:20px;line-height:1.3}
+    .job>div:last-child,.earlier>div:last-child{max-width:68ch}
+    .job .org{margin:2px 0 8px;color:var(--a)}
+    .job .lead{margin:0 0 6px;color:var(--m)}
+    ul{margin:0;padding-left:1.1em}
+    li{margin:6px 0}
+    .earlier p{margin:0 0 10px}
 
-    /* layout grid */
-    .cols{display:grid;grid-template-columns:1fr 320px;gap:44px;align-items:start;}
-    @media(max-width:860px){.cols{grid-template-columns:1fr;gap:36px;}}
+    /* skills, education, interests */
+    .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+    h3.k{font-size:17px;margin:0 0 10px;color:var(--a)}
+    .three ul{list-style:none;padding:0;margin-bottom:22px}
+    .three li{padding:6px 0;border-top:1px solid var(--l);margin:0}
+    .three li.ed-addli{border-top:0;margin-left:0}
+    .three p{margin:0 0 10px}
+    .three .note{color:var(--m)}
+    .three .k.gap{margin-top:28px}
 
-    /* timeline */
-    .tl{position:relative;padding-left:26px;}
-    .tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),transparent);}
-    .job{position:relative;margin-bottom:30px;}
-    .job::before{content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--cream);}
-    section.alt .job::before{box-shadow:0 0 0 4px var(--cream-2);}
-    .job h3{font-size:21px;}
-    .job .role-meta{font-size:13px;letter-spacing:.02em;color:var(--gold-d);margin-top:4px;font-weight:500;}
-    .job .lead{font-size:14.5px;color:#6b5f52;font-style:italic;font-family:var(--serif);margin:8px 0 0;}
-    .job ul{margin:12px 0 0;padding-left:18px;}
-    .job li{margin:6px 0;font-size:15px;}
-    details.more{margin-top:6px;}
-    details.more summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--gold-d);list-style:none;}
-    details.more summary::-webkit-details-marker{display:none;}
-    details.more summary::before{content:"+ ";}
-    details.more[open] summary::before{content:"– ";}
-    details.more .more-body{margin-top:12px;font-size:14.5px;}
-    details.more .more-body p{margin:0 0 10px;}
+    /* closing band */
+    .close{background:var(--band);color:#eef2fb}
+    .close .quote{max-width:30ch;margin:0;font-size:clamp(24px,3vw,36px);line-height:1.3;letter-spacing:-.01em}
+    .close .c{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:28px}
+    .close a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--rose)}
+    .close .copy{margin:36px 0 0;font-size:15px;color:#a9b7da}
 
-    /* skills sidebar */
-    .skillgroup{margin-bottom:22px;}
-    .skillgroup h4{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin:0 0 10px;}
-    .chips{display:flex;flex-wrap:wrap;gap:7px;}
-    .chip{font-size:13px;color:var(--ink-2);background:var(--white);border:1px solid var(--line);border-radius:30px;padding:6px 12px;}
-    section.alt .chip{background:var(--cream);}
+    @media screen and (min-width:761px){.hero{padding-top:clamp(56px,8vh,96px)}}
+    @media screen and (max-width:760px){
+      .acts-wrap{position:static;padding:14px max(5vw,16px) 0}
+      .hero{min-height:0;padding-top:28px;padding-bottom:24px}
+      .scene svg{position:relative;height:240px}
+      .strip,.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .job,.earlier{grid-template-columns:minmax(0,1fr)}
+    }
+    @media screen and (max-width:480px){.strip,.three{grid-template-columns:minmax(0,1fr)}}
 
-    /* two-up cards for education/interests */
-    .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-    @media(max-width:720px){.duo{grid-template-columns:1fr;}}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:24px 26px;}
-    .card h3{font-size:20px;margin-bottom:12px;}
-    .card p{margin:0 0 10px;font-size:15px;}
-    .card ul{margin:0;padding-left:18px;}
-    .card li{margin:6px 0;font-size:15px;}
-    .card .meta{font-size:13px;color:var(--stone);}
-
-    /* contact */
-    .contact{background:var(--pine);color:var(--cream);text-align:center;}
-    .contact .eyebrow{color:var(--gold);}
-    .contact h2{color:var(--cream);font-size:clamp(28px,4.5vw,44px);margin-bottom:18px;}
-    .contact .lines{font-size:16px;color:rgba(250,246,239,.85);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;}
-    .contact a{color:var(--gold);text-decoration:none;font-weight:500;}
-
-    footer{background:var(--stone);color:var(--pine);text-align:center;padding:26px;font-size:13px;}
-
-    /* reveal */
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
-    .reveal.in{opacity:1;transform:none;}
-    @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;} }
-
-    /* print → clean one-page-ish CV */
+    /* Download PDF: a clean A4 page, no scene, light colours */
     @media print{
-      .topbar,.hero::before,.reveal{position:static;}
-      .topbar{display:none;} .printbtn{display:none;}
-      body{background:#fff;color:#000;font-size:11.5px;}
-      .hero,.contact{background:#fff;color:#000;}
-      .hero h1,.contact h2{color:#000;} .hero .sum,.hero .meta,.contact .lines{color:#000;}
-      .hero .meta a,.contact a{color:#000;}
-      section{padding-block:14px;} section.alt{background:#fff;}
-      .card,.chip{border-color:#ccc;background:#fff;}
-      .reveal{opacity:1 !important;transform:none !important;}
-      a{text-decoration:none;}
+      :root{color-scheme:light}
+      @page{size:A4;margin:14mm 14mm 16mm}
+      body{font-size:10.5pt;line-height:1.45;background:#fff}
+      .band{padding:0}
+      .scene{background:none;color:var(--i)}
+      .scene svg,.acts-wrap{display:none}
+      .hero{min-height:0;padding:0 0 8pt}
+      h1{font-size:28pt;margin-bottom:6pt}
+      .sum{color:#333;font-size:11pt;max-width:none}
+      .strip{padding:6pt 0 8pt;margin-bottom:10pt;font-size:9.5pt;grid-template-columns:repeat(4,auto);justify-content:space-between}
+      .strip div{overflow-wrap:normal}
+      .strip a{text-decoration:none}
+      h2{font-size:15pt;margin:8pt 0 6pt}
+      .job,.earlier{padding:8pt 0;gap:4pt 18pt;break-inside:avoid;grid-template-columns:9.5em minmax(0,1fr)}
+      .job h3{font-size:12pt}
+      li{margin:2pt 0}
+      .more{padding-top:10pt}
+      .three{gap:16pt}
+      .three li{padding:2pt 0}
+      .close{background:none;color:var(--i);padding-top:10pt;border-top:1px solid var(--l);break-inside:avoid}
+      .close .quote{font-size:12pt;max-width:none}
+      .close .c{margin-top:6pt;font-size:10.5pt}
+      .close a{color:var(--i);text-decoration:none}
+      .close .copy{display:none}
     }
-
-    /* content-driven additions */
-    .loading{padding:120px 24px;text-align:center;color:var(--stone);}
-    .job h3 span,.job .role-meta span{display:inline;}
   </style>
 </head>
 <body>
@@ -169,7 +166,7 @@
     }
     CV.clean = clean;
 
-    // F = one editable field. In view mode empty optional fields disappear.
+    // F = one editable field. In view mode, empty optional fields disappear.
     function F(path, o = {}) {
       const { tag = 'span', cls = '', rich = false, ph = '', opt = false, attrs = '', show } = o;
       const v = get(CV.data, path) ?? '';
@@ -180,154 +177,157 @@
     }
     const list = (path, add, tpl) => CV.editing ? ` data-list="${esc(path)}" data-add="${esc(add)}" data-new="${esc(JSON.stringify(tpl))}"` : '';
     const item = (path, ctl = 'udx') => CV.editing ? ` data-item="${esc(path)}" data-ctl="${ctl}"` : '';
-    // Joins fields like "Org — Role", hiding the separator when a part is empty.
+    // Joins fields like "Role, Organisation", hiding the separator when a part is empty.
     const join = (sep, parts) => parts.filter(([p]) => CV.editing || has(get(CV.data, p))).map(([p, o]) => F(p, o)).join(sep);
-    const kicker = key => F('labels.' + key, { tag: 'p', cls: 'eyebrow', opt: true, ph: 'Small label (optional)' });
+    const label = (key, fallback, o = {}) => {
+      const L = CV.data.labels || (CV.data.labels = {});
+      if (L[key] == null) L[key] = fallback;
+      return F('labels.' + key, { ph: fallback, ...o });
+    };
     const prettyUrl = u => String(u).replace(/^https?:\/\//, '').replace(/\/$/, '');
     const href = u => /^https?:/i.test(u) ? u : 'https://' + u;
 
+    // The winter scene: snow-loaded spruce under the polar-night blue hour.
+    function scene() {
+      let s = 7;
+      const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+      const stars = Array.from({ length: 34 }, () => `<circle cx="${(rnd() * 1440).toFixed(0)}" cy="${(rnd() * 190).toFixed(0)}" r="${(0.7 + rnd() * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.3 + rnd() * 0.5).toFixed(2)}"/>`).join('');
+      const tree = (x, y, k, o = 1) => `<use href="#spruce" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)}) translate(-50 -300)" opacity="${o}"/>`;
+      let far = '', near = '';
+      for (let i = 0; i < 30; i++) far += tree(420 + i * 35 + rnd() * 18, 450 + rnd() * 12, 0.2 + rnd() * 0.14, 0.6);
+      for (let i = 0; i < 6; i++) near += tree(60 + i * 70 + rnd() * 30, 528 + rnd() * 10, 0.42 + rnd() * 0.2);
+      const right = [[740, 540, 0.62], [800, 546, 0.88], [880, 552, 0.74], [1105, 550, 0.82], [1180, 556, 1.08], [1275, 552, 0.7], [1360, 556, 1.12], [1000, 562, 1.38]]
+        .map(([x, y, k]) => tree(x, y, k)).join('');
+      const lumps = [[270, 46, 30], [235, 40, 28], [201, 35, 26], [169, 30, 24], [140, 26, 22], [112, 21, 19], [88, 17, 16], [66, 13, 14], [47, 9, 11], [33, 6, 8]];
+      return `<svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#132449"/><stop offset=".5" stop-color="#2a4480"/><stop offset=".66" stop-color="#5f74ae"/>
+            <stop offset=".74" stop-color="#a6a6d0"/><stop offset=".8" stop-color="#ecb6aa"/><stop offset="1" stop-color="#f6cdb8"/>
+          </linearGradient>
+          <linearGradient id="fell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2d8ef"/><stop offset="1" stop-color="#b3bde0"/></linearGradient>
+          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2fb"/><stop offset="1" stop-color="#d8dff1"/></linearGradient>
+          <symbol id="spruce" viewBox="0 0 100 300" overflow="visible">
+            <ellipse cx="58" cy="298" rx="52" ry="6" fill="#aab5da" opacity=".7"/>
+            <path d="M50 16 L90 292 L10 292 Z" fill="#2d3f66"/>
+            ${lumps.map(([y, rx, ry]) => `<ellipse cx="54" cy="${y + 3}" rx="${rx}" ry="${ry}" fill="#b4bfe1"/>`).join('')}
+            ${lumps.map(([y, rx, ry]) => `<ellipse cx="47" cy="${y}" rx="${(rx * 0.9).toFixed(1)}" ry="${(ry * 0.92).toFixed(1)}" fill="#f2f5fc"/>`).join('')}
+          </symbol>
+        </defs>
+        <rect width="1440" height="560" fill="url(#sky)"/>
+        ${stars}
+        <path d="M0 404 C180 350 330 372 470 342 C620 310 760 362 900 348 C1060 332 1200 306 1440 356 L1440 560 L0 560Z" fill="#a9b3da" stroke="#f3cfc2" stroke-width="2"/>
+        ${far}
+        <path d="M0 462 C200 428 360 448 560 420 C760 392 900 438 1100 426 C1260 416 1360 404 1440 414 L1440 560 L0 560Z" fill="url(#fell)"/>
+        ${near}
+        <path d="M0 508 C260 488 520 512 760 496 C1000 480 1240 506 1440 490 L1440 560 L0 560Z" fill="url(#snow)"/>
+        <path d="M40 560 C260 532 470 548 640 520 S900 498 1010 506" fill="none" stroke="#c3cce6" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        ${right}
+      </svg>`;
+    }
+
     CV.render = function render() {
-      const d = CV.data, L = d.labels || (d.labels = {});
-      const [first, ...rest] = String(d.name || '').split(' ');
+      const d = CV.data;
       const show = p => CV.editing || has(get(d, p));
-      const metaItem = (p, o) => show(p) ? `<span>${F(p, o)}</span>` : '';
+      const mail = ` href="mailto:${esc(d.email)}"`;
+      const web = ` href="${esc(href(d.website || ''))}"`;
 
       const jobs = (d.experience || []).map((j, i) => {
         const p = 'experience.' + i;
-        return `<div class="job"${item(p)}>
-          <h3>${join(' — ', [[p + '.org', { ph: 'Organisation' }], [p + '.role', { ph: 'Role' }]])}</h3>
-          <div class="role-meta">${join(' · ', [[p + '.dates', { ph: 'Dates' }], [p + '.detail', { ph: 'Place or detail (optional)' }]])}</div>
-          ${F(p + '.lead', { tag: 'p', cls: 'lead', rich: true, opt: true, ph: 'One-line intro (optional)' })}
-          ${(j.points || []).length || CV.editing ? `<ul${list(p + '.points', 'Add bullet', '')}>${(j.points || []).map((_, k) =>
-            `<li${item(`${p}.points.${k}`)}>${F(`${p}.points.${k}`, { rich: true, ph: 'What you did' })}</li>`).join('')}</ul>` : ''}
-        </div>`;
+        return `<article class="job"${item(p)}>
+          <div class="when">${F(p + '.dates', { tag: 'b', ph: 'Dates' })}${F(p + '.detail', { opt: true, ph: 'Place or detail (optional)' })}</div>
+          <div>
+            ${F(p + '.role', { tag: 'h3', ph: 'Role' })}
+            ${F(p + '.org', { tag: 'p', cls: 'org', ph: 'Organisation' })}
+            ${F(p + '.lead', { tag: 'p', cls: 'lead', rich: true, opt: true, ph: 'One-line intro (optional)' })}
+            ${(j.points || []).length || CV.editing ? `<ul${list(p + '.points', 'Add bullet', '')}>${(j.points || []).map((_, k) =>
+              `<li${item(`${p}.points.${k}`)}>${F(`${p}.points.${k}`, { rich: true, ph: 'What you did' })}</li>`).join('')}</ul>` : ''}
+          </div>
+        </article>`;
       }).join('');
 
       const earlier = (d.earlier || []).map((e, i) => {
         const p = 'earlier.' + i;
-        return `<p${item(p)}><strong>${join(' — ', [[p + '.org', { ph: 'Organisation' }], [p + '.role', { ph: 'Role (optional)' }]])}</strong>
-          (${F(p + '.dates', { ph: 'Dates' })}): ${F(p + '.text', { rich: true, ph: 'What you did' })}</p>`;
+        return `<p${item(p)}><b>${join(', ', [[p + '.role', { ph: 'Role (optional)' }], [p + '.org', { ph: 'Organisation' }]])}</b>,
+          ${F(p + '.dates', { ph: 'Dates' })}. ${F(p + '.text', { rich: true, ph: 'What you did' })}</p>`;
       }).join('');
 
       const skills = (d.skills || []).map((g, i) => {
         const p = 'skills.' + i;
-        return `<div class="skillgroup"${item(p)}>
-          ${F(p + '.name', { tag: 'h4', ph: 'Group name' })}
-          <div class="chips"${list(p + '.items', 'Add', '')}>${(g.items || []).map((_, k) =>
-            `<span class="chip"${item(`${p}.items.${k}`, 'x')}>${F(`${p}.items.${k}`, { ph: 'Skill' })}</span>`).join('')}</div>
-        </div>`;
+        return `<div${item(p)}>${F(p + '.name', { tag: 'h3', cls: 'k', ph: 'Group name' })}
+          <ul${list(p + '.items', 'Add skill', '')}>${(g.items || []).map((_, k) =>
+            `<li${item(`${p}.items.${k}`)}>${F(`${p}.items.${k}`, { ph: 'Skill' })}</li>`).join('')}</ul></div>`;
       }).join('');
 
       const edu = (d.education || []).map((e, i) => {
         const p = 'education.' + i;
-        return `<p${item(p)}><strong>${F(p + '.name', { ph: 'Qualification' })}</strong> — ${F(p + '.detail', { ph: 'Subjects or detail' })}</p>`;
+        return `<p${item(p)}><b>${F(p + '.name', { ph: 'Qualification' })}</b><br>${F(p + '.detail', { ph: 'Subjects or detail' })}</p>`;
       }).join('');
 
       const projects = (d.projects || []).map((_, i) =>
         `<li${item('projects.' + i)}>${F('projects.' + i, { rich: true, ph: 'Project' })}</li>`).join('');
 
-      const card = (labelKey, inner, keep) => keep || CV.editing
-        ? `<div class="card">${F('labels.' + labelKey, { tag: 'h3', ph: 'Card title' })}${inner}</div>` : '';
-
       root.innerHTML = `
-  <header class="topbar">
-    <div class="row">
-      <a class="brand" href="#top">${esc(first)} <b>${esc(rest.join(' '))}</b></a>
-      <nav class="nav">
-        <a href="#experience">${esc(L.experience || 'Experience')}</a>
-        <a href="#skills">${esc(L.skills || 'Skills')}</a>
-        <a href="#education">${esc(L.education || 'Education')}</a>
-        ${d.website ? `<a class="port" href="${esc(href(d.website))}">Portfolio ↗</a>` : ''}
-        <button class="printbtn" type="button" onclick="window.print()">Download PDF</button>
-      </nav>
-    </div>
-  </header>
-
-  <header class="hero" id="top">
-    <div class="wrap">
-      ${kicker('eyebrow')}
+  <header class="scene" id="top">
+    <div class="acts-wrap"><nav class="in acts" aria-label="CV actions">
+      ${d.website ? `<a href="${esc(href(d.website))}">Portfolio</a>` : ''}
+      <button type="button" onclick="window.print()">Download PDF</button>
+    </nav></div>
+    <div class="hero band"><div class="in">
       ${F('name', { tag: 'h1', ph: 'Your name' })}
       ${F('headline', { tag: 'p', cls: 'sum', rich: true, ph: 'A line or two about what you do' })}
-      <div class="meta">
-        ${metaItem('location', { ph: 'Location' })}
-        ${metaItem('email', { tag: 'a', ph: 'Email', attrs: ` href="mailto:${esc(d.email)}"` })}
-        ${metaItem('phone', { ph: 'Phone' })}
-        ${metaItem('website', { tag: 'a', ph: 'Website', show: prettyUrl, attrs: ` href="${esc(href(d.website || ''))}"` })}
-      </div>
-    </div>
+    </div></div>
+    ${scene()}
   </header>
 
-  <section id="experience">
-    <div class="wrap cols">
-      <div class="reveal">
-        ${kicker('experienceKicker')}
-        ${F('labels.experience', { tag: 'h2', cls: 'sec-head', ph: 'Section title' })}
-        <div class="tl">
-          <div${list('experience', 'Add role', { org: '', role: '', dates: '', detail: '', lead: '', points: [''] })}>${jobs}</div>
-          ${earlier || CV.editing ? `<div class="job">
-            <details class="more"${CV.editing ? ' open' : ''}>
-              <summary>${F('labels.earlier', { ph: 'Earlier roles' })}</summary>
-              <div class="more-body"${list('earlier', 'Add earlier role', { org: '', role: '', dates: '', text: '' })}>${earlier}</div>
-            </details>
-          </div>` : ''}
-        </div>
-      </div>
+  <div class="band" style="padding-block:22px"><div class="in strip">
+    ${show('location') ? `<div><span class="lbl">Based in</span>${F('location', { ph: 'Location' })}</div>` : ''}
+    ${show('email') ? `<div><span class="lbl">Email</span>${F('email', { tag: 'a', ph: 'Email', attrs: mail })}</div>` : ''}
+    ${show('phone') ? `<div><span class="lbl">Phone</span>${F('phone', { ph: 'Phone' })}</div>` : ''}
+    ${show('website') ? `<div><span class="lbl">Portfolio</span>${F('website', { tag: 'a', ph: 'Website', show: prettyUrl, attrs: web })}</div>` : ''}
+  </div></div>
 
-      <aside class="reveal" id="skills">
-        ${kicker('skillsKicker')}
-        ${F('labels.skills', { tag: 'h2', cls: 'sec-head', ph: 'Section title', attrs: ' style="margin-bottom:24px"' })}
+  <main>
+    <section class="band" id="experience"><div class="in">
+      ${label('experience', 'Experience', { tag: 'h2' })}
+      <div${list('experience', 'Add role', { org: '', role: '', dates: '', detail: '', lead: '', points: [''] })}>${jobs}</div>
+      ${earlier || CV.editing ? `<div class="earlier">
+        <div class="when">${label('earlier', 'Earlier', { tag: 'b' })}</div>
+        <div${list('earlier', 'Add earlier role', { org: '', role: '', dates: '', text: '' })}>${earlier}</div>
+      </div>` : ''}
+    </div></section>
+
+    <section class="band more" id="skills" style="padding-top:0"><div class="in three">
+      <div>
+        ${label('skills', 'Skills', { tag: 'h2' })}
         <div${list('skills', 'Add skill group', { name: '', items: [''] })}>${skills}</div>
-      </aside>
-    </div>
-  </section>
+      </div>
+      <div>
+        ${label('education', 'Education', { tag: 'h2' })}
+        <div${list('education', 'Add qualification', { name: '', detail: '' })}>${edu}</div>
+        ${F('school', { tag: 'p', cls: 'note', opt: true, ph: 'School (optional)' })}
+        ${projects || CV.editing ? `${label('projects', 'Projects', { tag: 'h3', cls: 'k gap' })}
+          <ul${list('projects', 'Add project', '')}>${projects}</ul>` : ''}
+      </div>
+      ${show('interests') ? `<div>
+        ${label('interests', 'Away from work', { tag: 'h2' })}
+        ${F('interests', { tag: 'p', rich: true, ph: 'What you do away from work' })}
+      </div>` : ''}
+    </div></section>
+  </main>
 
-  <section class="alt" id="education">
-    <div class="wrap">
-      <div class="reveal">
-        ${kicker('educationKicker')}
-        ${F('labels.educationSection', { tag: 'h2', cls: 'sec-head', ph: 'Section title' })}
-      </div>
-      <div class="duo reveal">
-        ${card('education', `<div${list('education', 'Add qualification', { name: '', detail: '' })}>${edu}</div>
-          ${F('school', { tag: 'p', cls: 'meta', opt: true, ph: 'School (optional)' })}`, edu || has(d.school))}
-        ${card('projects', `<ul${list('projects', 'Add project', '')}>${projects}</ul>`, projects)}
-      </div>
-      <div class="duo reveal" style="margin-top:24px">
-        ${card('interests', F('interests', { tag: 'p', rich: true, ph: 'Interests' }), has(d.interests))}
-        ${card('about', F('about', { tag: 'p', rich: true, ph: 'A line about you' }), has(d.about))}
-      </div>
+  <footer class="close band" id="contact"><div class="in">
+    ${F('about', { tag: 'p', cls: 'quote', rich: true, opt: true, ph: 'A closing line about you (optional)' })}
+    <div class="c">
+      ${show('email') ? F('email', { tag: 'a', ph: 'Email', attrs: mail }) : ''}
+      ${show('phone') ? F('phone', { ph: 'Phone' }) : ''}
+      ${show('website') ? F('website', { tag: 'a', ph: 'Website', show: prettyUrl, attrs: web }) : ''}
     </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      ${kicker('contactKicker')}
-      ${F('labels.contact', { tag: 'h2', ph: 'Closing line' })}
-      <div class="lines">
-        ${show('email') ? F('email', { tag: 'a', ph: 'Email', attrs: ` href="mailto:${esc(d.email)}"` }) : ''}
-        ${show('phone') ? F('phone', { ph: 'Phone' }) : ''}
-        ${show('location') ? F('location', { ph: 'Location' }) : ''}
-        ${show('website') ? F('website', { tag: 'a', ph: 'Website', show: prettyUrl, attrs: ` href="${esc(href(d.website || ''))}"` }) : ''}
-      </div>
-    </div>
-  </section>
-
-  <footer>© ${new Date().getFullYear()} ${esc(d.name)}</footer>`;
+    <p class="copy">© ${new Date().getFullYear()} ${esc(d.name)}</p>
+  </div></footer>`;
 
       document.title = `${d.name} — CV`;
-      reveal();
     };
-
-    let io;
-    function reveal() {
-      const els = root.querySelectorAll('.reveal');
-      if (CV.editing || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
-      io && io.disconnect();
-      io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { threshold: 0.12 });
-      els.forEach(el => io.observe(el));
-    }
 
     const wantsEdit = () => location.hash === '#edit' || new URLSearchParams(location.search).has('edit');
     let editorLoaded = false;

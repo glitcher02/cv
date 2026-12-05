@@ -1,6 +1,6 @@
 {
   "name": "Archie Butler",
-  "headline": "Developer building bespoke CRM, AI and web tools for luxury travel — from itinerary and quoting systems to client and guide apps. Also an Arctic tour guide, lighting designer and drone filmmaker.",
+  "headline": "Developer building bespoke CRM, AI and web tools for luxury travel, from itinerary and quoting systems to client and guide apps. Also an Arctic tour guide, lighting designer and drone filmmaker.",
   "location": "Marlborough, UK",
   "email": "archie_butler@icloud.com",
   "phone": "07419 588849",
@@ -13,7 +13,7 @@
       "detail": "Luxury travel · noteworthy.co.uk",
       "lead": "Started as a Travel & Data Executive; now build the in-house tooling the business runs on.",
       "points": [
-        "Built a bespoke CRM layer on Salesforce — a drag-and-drop itinerary builder, live quoting with real-time margins, and one-click branded client proposals for web and print.",
+        "Built a bespoke CRM layer on Salesforce: a drag-and-drop itinerary builder, live quoting with real-time margins, and one-click branded client proposals for web and print.",
         "Developed booking-and-operations tooling (a traffic-light booking tracker, day notes, publish scheduling) so sales, proposals and operations work from one source of truth.",
         "Created client- and guide-facing web apps: a magic-link mobile trip app for guests and a guide portal with a bookings dashboard and operational sheets.",
         "Integrated AI to draft itineraries and proposals, and set up cloud media storage and secure, no-login share links."
@@ -26,7 +26,7 @@
       "detail": "Rovaniemi, Finland",
       "lead": "",
       "points": [
-        "Led small groups on Arctic excursions — husky sledding, snowmobiling, snow-shoeing and aurora hunts.",
+        "Led small groups on Arctic excursions: husky sledding, snowmobiling, snow-shoeing and aurora hunts.",
         "Responsible for guest safety, briefings and storytelling in extreme cold, and for supporting guests with aurora and wildlife photography.",
         "Vehicle, equipment and route preparation across changing winter conditions."
       ]
@@ -66,43 +66,60 @@
   "skills": [
     {
       "name": "Software & data",
-      "items": ["Salesforce (LWC & Apex)", "HTML / CSS / JS", "C#", "AI integration", "Cloudflare Workers", "Web & mobile apps", "PC building"]
+      "items": [
+        "Salesforce (LWC & Apex)",
+        "HTML / CSS / JS",
+        "C#",
+        "AI integration",
+        "Cloudflare Workers",
+        "Web & mobile apps",
+        "PC building"
+      ]
     },
     {
       "name": "Travel & operations",
-      "items": ["Itinerary design", "Bookings & operations", "Customer service", "Tour guiding", "Full driving licence"]
+      "items": [
+        "Itinerary design",
+        "Bookings & operations",
+        "Customer service",
+        "Tour guiding",
+        "Full driving licence"
+      ]
     },
     {
       "name": "Creative & technical",
-      "items": ["Lighting design (ETC / DMX)", "Drone videography", "Video & photo editing", "DaVinci · Premiere · Lightroom"]
+      "items": [
+        "Lighting design (ETC / DMX)",
+        "Drone videography",
+        "Video & photo editing",
+        "DaVinci · Premiere · Lightroom"
+      ]
     }
   ],
   "education": [
-    { "name": "A-levels", "detail": "Economics, Computer Science and Physics." },
-    { "name": "EPQ", "detail": "The future security of AI and quantum computing." }
+    {
+      "name": "A-levels",
+      "detail": "Economics, Computer Science and Physics."
+    },
+    {
+      "name": "EPQ",
+      "detail": "The future security of AI and quantum computing."
+    }
   ],
   "school": "St John's School, Marlborough.",
   "projects": [
     "Custom-built PCs and drones.",
-    "Iceland volcano drone film — 60k+ views.",
+    "Iceland volcano drone film, 60k+ views.",
     "Lighting design for full-school productions."
   ],
-  "interests": "Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland — aurora photography, hiking, fire-building, dog-sledding, snowmobiling, snow-shoeing and skiing.",
-  "about": "Happiest building something useful — whether that's a CRM that saves a travel team hours, a lighting rig for a full-scale musical, or a drone shot no one else got.",
+  "interests": "Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland: aurora photography, hiking, fire-building, dog-sledding, snowmobiling, snow-shoeing and skiing.",
+  "about": "Happiest building something useful, whether that's a CRM that saves a travel team hours, a lighting rig for a full-scale musical, or a drone shot no one else got.",
   "labels": {
-    "eyebrow": "Curriculum Vitae",
-    "experienceKicker": "Career",
     "experience": "Experience",
-    "earlier": "Earlier roles",
-    "skillsKicker": "Toolkit",
+    "earlier": "Earlier",
     "skills": "Skills",
-    "educationKicker": "Background",
-    "educationSection": "Education & more",
     "education": "Education",
-    "projects": "Selected projects",
-    "interests": "Interests",
-    "about": "In a line",
-    "contactKicker": "Get in touch",
-    "contact": "Let's talk."
+    "projects": "Projects",
+    "interests": "Away from work"
   }
 }
