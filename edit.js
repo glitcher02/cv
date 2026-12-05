@@ -42,52 +42,52 @@ document.head.insertAdjacentHTML('beforeend', `<style id="ed-css">
   html.editing body{padding-bottom:110px}
   .editing .reveal{opacity:1!important;transform:none!important}
   .editing [data-k]{outline:1px dashed transparent;outline-offset:3px;border-radius:3px;cursor:text;transition:outline-color .15s}
-  .editing [data-k]:hover{outline-color:color-mix(in srgb,var(--ed-accent,#c3a26b) 70%,transparent)}
-  .editing [data-k]:focus{outline:2px solid var(--ed-accent,#c3a26b);outline-offset:3px}
+  .editing [data-k]:hover{outline-color:color-mix(in srgb,var(--ed-accent,#7d93d1) 70%,transparent)}
+  .editing [data-k]:focus{outline:2px solid var(--ed-accent,#7d93d1);outline-offset:3px}
   .editing [data-k]:empty{display:inline-block;min-width:4ch}
   .editing [data-k]:empty::before{content:attr(data-ph);opacity:.45;font-style:italic}
   .editing [data-item]{position:relative}
-  .ed-ctl{position:absolute;top:-12px;right:-8px;display:none;gap:2px;padding:2px;border-radius:9px;background:#1f1b17;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:6}
+  .ed-ctl{position:absolute;top:-12px;right:-8px;display:none;gap:2px;padding:2px;border-radius:9px;background:#13233f;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:6}
   [data-item]:hover>.ed-ctl,[data-item]:focus-within>.ed-ctl{display:flex}
-  .ed-ctl button,.ed-bar button,.ed-add,.ed-dlg button{font:600 13px/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;cursor:pointer}
-  .ed-ctl button{all:unset;cursor:pointer;color:#faf6ef;font:600 13px/1 system-ui,sans-serif;width:26px;height:24px;display:grid;place-items:center;border-radius:7px}
+  .ed-ctl button,.ed-bar button,.ed-add,.ed-dlg button{font:600 13px/1 "Albert Sans",system-ui,sans-serif;cursor:pointer}
+  .ed-ctl button{all:unset;cursor:pointer;color:#eef2fb;font:600 13px/1 system-ui,sans-serif;width:26px;height:24px;display:grid;place-items:center;border-radius:7px}
   .ed-ctl button:hover,.ed-ctl button:focus-visible{background:rgba(255,255,255,.18)}
   .ed-ctl button[disabled]{opacity:.3;cursor:default}
   .chip>.ed-ctl{top:-10px;right:-10px;border-radius:50%}
   .chip>.ed-ctl button{width:20px;height:20px;border-radius:50%;font-size:11px}
-  .ed-add{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:7px 12px;border:1px dashed var(--ed-accent,#c3a26b);border-radius:30px;color:var(--ed-accent-ink,#a5854f);font:600 13px/1 system-ui,sans-serif}
+  .ed-add{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:7px 12px;border:1px dashed var(--ed-accent,#7d93d1);border-radius:30px;color:var(--ed-accent-ink,#27406f);font:600 13px/1 system-ui,sans-serif}
   .chips>.ed-add{margin-top:0}
-  .ed-add:hover,.ed-add:focus-visible{background:color-mix(in srgb,var(--ed-accent,#c3a26b) 14%,transparent)}
+  .ed-add:hover,.ed-add:focus-visible{background:color-mix(in srgb,var(--ed-accent,#7d93d1) 14%,transparent)}
   li.ed-addli{list-style:none;margin-left:-18px}
-  .ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);padding:8px;border-radius:16px;background:#1f1b17;color:#faf6ef;box-shadow:0 10px 30px rgba(0,0,0,.3);font:14px/1.3 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
+  .ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);padding:8px;border-radius:16px;background:#13233f;color:#eef2fb;box-shadow:0 10px 30px rgba(0,0,0,.3);font:14px/1.3 "Albert Sans",system-ui,sans-serif}
   .ed-bar button{min-height:38px;padding:0 13px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:inherit}
   .ed-bar button:hover{background:rgba(255,255,255,.2)}
-  .ed-bar button:focus-visible{outline:2px solid var(--ed-accent,#c3a26b);outline-offset:1px}
+  .ed-bar button:focus-visible{outline:2px solid var(--ed-accent,#7d93d1);outline-offset:1px}
   .ed-bar button[disabled]{opacity:.35;cursor:default;background:rgba(255,255,255,.1)}
-  .ed-bar .ed-primary{background:var(--ed-accent,#c3a26b);color:#1f1b17}
+  .ed-bar .ed-primary{background:var(--ed-accent,#7d93d1);color:#13233f}
   .ed-bar .ed-primary:hover{filter:brightness(1.08)}
-  .ed-tag{padding:0 8px;font-weight:600;color:var(--ed-accent,#c3a26b)}
+  .ed-tag{padding:0 8px;font-weight:600;color:var(--ed-accent,#7d93d1)}
   .ed-sep{width:1px;align-self:stretch;margin:4px 2px;background:rgba(255,255,255,.15)}
-  .ed-status{flex:0 1 auto;max-width:44ch;min-width:0;padding:0 8px;color:rgba(250,246,239,.8)}
-  .ed-status a,.ed-status button.ed-act{all:unset;cursor:pointer;margin-left:8px;color:var(--ed-accent,#c3a26b);font-weight:600;text-decoration:underline}
+  .ed-status{flex:0 1 auto;max-width:44ch;min-width:0;padding:0 8px;color:rgba(238,242,251,.8)}
+  .ed-status a,.ed-status button.ed-act{all:unset;cursor:pointer;margin-left:8px;color:var(--ed-accent,#7d93d1);font-weight:600;text-decoration:underline}
   .ed-status[data-kind=err]{color:#ffb4a0}.ed-status[data-kind=warn]{color:#ffd88a}.ed-status[data-kind=ok]{color:#bfe3c4}
   .ed-link{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:101;display:flex;gap:6px;width:min(460px,calc(100vw - 24px));padding:8px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .ed-link[hidden]{display:none}
-  .ed-link input{flex:1;min-width:0;font:16px/1.3 system-ui,sans-serif;padding:8px 10px;border:1px solid #d6cdbd;border-radius:8px}
-  .ed-link button{border:0;border-radius:8px;padding:0 14px;background:#1f1b17;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
-  .ed-dlg{max-width:min(540px,calc(100vw - 32px));padding:26px 28px;border:0;border-radius:16px;color:#1f1b17;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
-  .ed-dlg::backdrop{background:rgba(20,16,12,.45)}
-  .ed-dlg h2{font:600 20px/1.2 inherit;margin:0 0 6px}
+  .ed-link input{flex:1;min-width:0;font:16px/1.3 system-ui,sans-serif;padding:8px 10px;border:1px solid #d6dceb;border-radius:8px}
+  .ed-link button{border:0;border-radius:8px;padding:0 14px;background:#13233f;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+  .ed-dlg{max-width:min(540px,calc(100vw - 32px));padding:26px 28px;border:0;border-radius:16px;color:#13233f;font:15px/1.55 "Albert Sans",system-ui,sans-serif}
+  .ed-dlg::backdrop{background:rgba(12,21,38,.5)}
+  .ed-dlg h2{font-weight:600;font-size:20px;line-height:1.2;margin:0 0 6px}
   .ed-dlg ol{padding-left:20px;margin:10px 0 16px}.ed-dlg li{margin:4px 0}
   .ed-dlg label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
-  .ed-dlg input{width:100%;box-sizing:border-box;font:16px/1.3 ui-monospace,Menlo,monospace;padding:10px 12px;border:1px solid #d6cdbd;border-radius:9px}
-  .ed-dlg .ed-note{color:#a5541f;font-weight:600;margin:0 0 6px}
-  .ed-dlg .ed-small{font-size:13px;color:#6b5f52;margin:12px 0 0}
-  .ed-dlg details{margin-top:14px}.ed-dlg summary{cursor:pointer;font-size:14px;color:#6b5f52}
+  .ed-dlg input{width:100%;box-sizing:border-box;font:16px/1.3 ui-monospace,Menlo,monospace;padding:10px 12px;border:1px solid #d6dceb;border-radius:9px}
+  .ed-dlg .ed-note{color:#b3412e;font-weight:600;margin:0 0 6px}
+  .ed-dlg .ed-small{font-size:13px;color:#53627f;margin:12px 0 0}
+  .ed-dlg details{margin-top:14px}.ed-dlg summary{cursor:pointer;font-size:14px;color:#53627f}
   .ed-dlg .ed-row{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
   .ed-dlg .ed-row span{flex:1}
-  .ed-dlg button{min-height:40px;padding:0 16px;border:1px solid #d6cdbd;border-radius:10px;background:#fff;color:#1f1b17}
-  .ed-dlg button.ed-primary{background:#1f1b17;border-color:#1f1b17;color:#fff}
+  .ed-dlg button{min-height:40px;padding:0 16px;border:1px solid #d6dceb;border-radius:10px;background:#fff;color:#13233f}
+  .ed-dlg button.ed-primary{background:#13233f;border-color:#13233f;color:#fff}
   @media (max-width:1000px){.ed-status{order:-1;flex-basis:100%;max-width:none;padding:4px 6px 6px}}
   @media (max-width:640px){.ed-bar{bottom:8px;border-radius:14px;gap:5px}.ed-tag,.ed-sep{display:none}.ed-bar button{padding:0 11px}}
   @media print{.ed-bar,.ed-link,.ed-ctl,.ed-add,.ed-addli,.ed-dlg{display:none!important}.editing [data-k]{outline:none!important}html.editing body{padding-bottom:0}}
@@ -428,6 +428,27 @@ async function fetchLive() {
   return { text, sha: cur.sha };
 }
 
+// index.html keeps a static copy of the CV between two marks, for readers that
+// don't run JavaScript (hiring systems, link previews). This brings it in line
+// with what was just published; it only commits when something changed.
+const PAGE = 'index.html', MARKS = ['<!--cv:start-->', '<!--cv:end-->'];
+async function syncPage() {
+  if (typeof CV.staticHtml !== 'function') return false;
+  const { repo, branch } = cfg();
+  const url = `/repos/${repo}/contents/${PAGE}`;
+  const cur = await gh(`${url}?ref=${encodeURIComponent(branch)}`);
+  const text = unb64(cur.content || '');
+  const i = text.indexOf(MARKS[0]), j = text.indexOf(MARKS[1]);
+  if (i < 0 || j < i) return false;
+  const next = text.slice(0, i + MARKS[0].length) + CV.staticHtml() + text.slice(j);
+  if (next === text) return false;
+  await gh(url, { method: 'PUT', body: JSON.stringify({ message: 'Refresh the static copy of the CV', content: b64(next), sha: cur.sha, branch }) });
+  return true;
+}
+const syncNote = async () => {
+  try { await syncPage(); return ''; } catch { return ' The copy for readers without JavaScript didn’t refresh; it will next time you publish.'; }
+};
+
 async function publish(force = false) {
   if (!token()) return openSettings('Add a GitHub token to publish.');
   const { repo, branch, path } = cfg();
@@ -438,7 +459,7 @@ async function publish(force = false) {
     try { live = await fetchLive(); } catch (err) { if (err.status !== 404) throw err; }
     if (live && same(live.text, json())) {
       base = json(); store.del(KEY.draft); changed();
-      return status('Already live. Nothing new to publish.', 'ok');
+      return status('Already live. Nothing new to publish.' + await syncNote(), 'ok');
     }
     if (live && !force && base && !same(live.text, base)) {
       return status('The live CV changed somewhere else since you opened the editor.', 'warn',
@@ -452,7 +473,8 @@ async function publish(force = false) {
     base = liveText = json();
     store.del(KEY.draft);
     changed();
-    status('Published. The site updates in about a minute.', 'ok', res.commit && res.commit.html_url ? { label: 'See the change', href: res.commit.html_url } : null);
+    const note = await syncNote();
+    status('Published. The site updates in about a minute.' + note, note ? 'warn' : 'ok', res.commit && res.commit.html_url ? { label: 'See the change', href: res.commit.html_url } : null);
   } catch (err) {
     status(err.message || 'Publishing failed.', 'err', err.status === 401 || err.status === 403 || err.status === 404 ? { label: 'Settings', fn: () => openSettings() } : null);
   } finally {

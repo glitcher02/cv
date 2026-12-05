@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#16302b"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#c3a26b">AB</text>
+  <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="#172a55"/>
+    <path d="M0 42C16 37 30 40 42 36S58 34 64 35V64H0Z" fill="#24396d"/>
+    <path d="M0 42C16 37 30 40 42 36S58 34 64 35" fill="none" stroke="#f0b6a4" stroke-width="1.5"/>
+    <g fill="#eef2fb">
+      <path d="M32 9L38.5 18.5C35 20 29 20 25.5 18.5Z"/>
+      <path d="M32 17L42 28C37 30 27 30 22 28Z"/>
+      <path d="M32 26L45.5 38C39 40.5 25 40.5 18.5 38Z"/>
+      <path d="M32 35.5L49.5 48C41 51 23 51 14.5 48Z"/>
+      <path d="M0 51C18 48 40 50 64 48V64H0Z"/>
+    </g>
+  </g>
 </svg>

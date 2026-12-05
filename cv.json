@@ -23,7 +23,7 @@
       "org": "Wild About Lapland",
       "role": "Arctic Tour Guide",
       "dates": "November 2025 – April 2026",
-      "detail": "Rovaniemi, Finland",
+      "detail": "Rovaniemi, Finland · winter season, on leave from NoteWorthy",
       "lead": "",
       "points": [
         "Led small groups on Arctic excursions: husky sledding, snowmobiling, snow-shoeing and aurora hunts.",
@@ -54,7 +54,7 @@
       "org": "Burbage Christmas Tree Sale",
       "role": "",
       "dates": "2019 – present",
-      "text": "Set up and trained card payments, delivered trees; the event raises £20k+ annually for the community."
+      "text": "Set up card payments and trained the team to use them, and delivered trees; the event raises £20k+ annually for the community."
     },
     {
       "org": "Burbage Scout Hut",
@@ -102,17 +102,16 @@
       "detail": "Economics, Computer Science and Physics."
     },
     {
-      "name": "EPQ",
+      "name": "EPQ (Extended Project Qualification)",
       "detail": "The future security of AI and quantum computing."
     }
   ],
   "school": "St John's School, Marlborough.",
   "projects": [
     "Custom-built PCs and drones.",
-    "Iceland volcano drone film, 60k+ views.",
-    "Lighting design for full-school productions."
+    "Iceland volcano drone film, 60k+ views."
   ],
-  "interests": "Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland: aurora photography, hiking, fire-building, dog-sledding, snowmobiling, snow-shoeing and skiing.",
+  "interests": "Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland for hiking, fire-building and skiing.",
   "about": "Happiest building something useful, whether that's a CRM that saves a travel team hours, a lighting rig for a full-scale musical, or a drone shot no one else got.",
   "labels": {
     "experience": "Experience",

@@ -4,13 +4,25 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
+  <title>Archie Butler · CV</title>
+  <meta name="description" content="Archie Butler, developer building bespoke CRM, AI and web tools for luxury travel. Also an Arctic tour guide, lighting designer and drone filmmaker." />
+  <link rel="canonical" href="https://cv.archiebutler.co.uk/" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <title>Archie Butler — CV</title>
-  <meta name="description" content="Archie Butler — developer building bespoke CRM, AI and web tools for luxury travel. Arctic guide, lighting designer and drone filmmaker." />
-  <meta name="theme-color" content="#172a55" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#172a55" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1c3b" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cv.archiebutler.co.uk/" />
+  <meta property="og:title" content="Archie Butler · CV" />
+  <meta property="og:description" content="Developer building bespoke CRM, AI and web tools for luxury travel. Also an Arctic tour guide, lighting designer and drone filmmaker." />
+  <meta property="og:image" content="https://cv.archiebutler.co.uk/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Archie Butler, over a blue-hour winter scene in Lapland" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     /* Kaamos: the blue hour of the polar night over Rovaniemi.
        Night-blue scene up top, snow-white page below, one blue accent. */
@@ -19,17 +31,30 @@
       --g:light-dark(#f5f7fb,#0c1526);      /* page ground */
       --i:light-dark(#13233f,#e3e9f5);      /* ink */
       --m:light-dark(#53627f,#9eacc8);      /* muted ink */
-      --a:light-dark(#27406f,#9fb4e8);      /* accent */
+      --a:light-dark(#2f55a4,#9fb4e8);      /* accent */
       --l:light-dark(#d6dceb,#22314d);      /* rules */
-      --night:#172a55; --band:#1f3664; --rose:#f0b6a4;
+      --sel:light-dark(#f6d3c6,#2f4580);    /* text selection */
+      --night:light-dark(#172a55,#0f1c3b); --band:#1f3664; --rose:#f0b6a4;
+      /* the scene: blue hour by day, moonlit in dark mode */
+      --sky1:light-dark(#2a4480,#1b2d5a); --sky2:light-dark(#5f74ae,#2f427a); --sky3:light-dark(#a6a6d0,#565f93);
+      --sky4:light-dark(#ecb6aa,#93788f); --sky5:light-dark(#f6cdb8,#a98389); --rim:light-dark(#f3cfc2,#c79d9b);
+      --fell-far:light-dark(#a9b3da,#2b3a66); --tree-far:light-dark(#8f9cca,#22305b);
+      --fell1:light-dark(#d2d8ef,#3b4b77); --fell2:light-dark(#b3bde0,#1d2b4d); --snow1:light-dark(#eef2fb,#2a3962);
+      --s-needle:light-dark(#2d3f66,#0f1830); --s-shade:light-dark(#b4bfe1,#53628f); --s-snow:light-dark(#f2f5fc,#a3b1d8);
+      --s-ground:light-dark(#aab5da,#16223f); --track:light-dark(#c3cce6,#3a4a75);
       --ed-accent:#7d93d1; --ed-accent-ink:var(--a);
     }
     *,*::before,*::after{box-sizing:border-box;min-width:0}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--g);color:var(--i);font:17px/1.6 "Albert Sans",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-    a{color:inherit}
+    ::selection{background:var(--sel)}
+    a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-decoration-thickness:1px;text-underline-offset:.3em;transition:text-decoration-color .15s}
+    a:hover{text-decoration-color:currentColor}
+    :focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:2px}
+    b,strong{font-weight:600}
     h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
     p,li{text-wrap:pretty}
+    li::marker{color:var(--m)}
     .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
     .in{max-width:1240px;margin:0 auto}
     .loading{padding:120px 24px;text-align:center;color:var(--m)}
@@ -37,89 +62,123 @@
     /* scene */
     .scene{position:relative;background:var(--night);color:#eef2fb;overflow:hidden}
     .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .scene a:hover,.close a:hover{text-decoration-color:var(--rose)}
+    .scene :focus-visible,.close :focus-visible{outline-color:var(--rose)}
     .acts-wrap{position:absolute;top:0;left:0;right:0;z-index:2;padding:16px max(5vw,16px) 0}
-    .acts{display:flex;justify-content:flex-end;align-items:center;gap:8px 18px;flex-wrap:wrap}
-    .acts a{font-size:15px;text-decoration:none;color:#eef2fb}
-    .acts a:hover{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}
-    .acts button{min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#eef2fb;font:400 15px/1 inherit;cursor:pointer}
-    .acts button:hover{background:rgba(255,255,255,.12)}
-    .acts :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+    .acts{display:flex;justify-content:flex-end;align-items:center;gap:8px 10px;flex-wrap:wrap}
+    .acts a,.acts button,.close .pdf{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid rgba(238,242,251,.4);border-radius:999px;background:transparent;color:#eef2fb;font:inherit;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .15s}
+    .acts a:hover,.acts button:hover,.close .pdf:hover{background:rgba(238,242,251,.12)}
+    .acts .ghost{border-color:transparent}
+    .acts .pri{background:#eef2fb;border-color:#eef2fb;color:#172a55;font-weight:600}
+    .acts .pri:hover{background:#fff}
     .hero{position:relative;z-index:1;min-height:clamp(540px,68vh,680px)}
-    h1{font-weight:600;font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px}
+    h1{font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px}
     .sum{margin:0;max-width:52ch;font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:#dfe5f4}
 
     /* contact strip */
-    .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-bottom:1px solid var(--l)}
-    .strip div{font-size:15px;overflow-wrap:anywhere}
-    .strip span.lbl{display:block;color:var(--m)}
-    .strip a{color:var(--a)}
+    .strip-band{padding-block:22px}
+    .strip{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 32px;padding-bottom:22px;border-bottom:1px solid var(--l);font-size:15px}
+    .strip .lbl{display:block;color:var(--m)}
+    .strip .v{overflow-wrap:break-word}
+    .strip a.cell{color:var(--a);text-decoration:none}
+    .strip a.cell .v{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-decoration-thickness:1px;text-underline-offset:.3em}
+    .strip a.cell:hover .v{text-decoration-color:currentColor}
 
     /* experience */
     h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 24px}
     .job,.earlier{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--l)}
     .when{font-size:15px;color:var(--m)}
-    .when b{display:block;color:var(--a);font-weight:600;font-variant-numeric:tabular-nums}
+    .when b,.when h3{display:block;color:var(--a);font-size:inherit;line-height:inherit;font-weight:600;font-variant-numeric:tabular-nums}
     .when span{display:block}
     .job h3{font-size:20px;line-height:1.3}
-    .job>div:last-child,.earlier>div:last-child{max-width:68ch}
+    .job>div:last-child,.earlier>div:last-child{max-width:54ch}
     .job .org{margin:2px 0 8px;color:var(--a)}
-    .job .lead{margin:0 0 6px;color:var(--m)}
+    .job .lead{margin:0 0 6px}
     ul{margin:0;padding-left:1.1em}
     li{margin:6px 0}
     .earlier p{margin:0 0 10px}
 
-    /* skills, education, interests */
-    .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-    h3.k{font-size:17px;margin:0 0 10px;color:var(--a)}
-    .three ul{list-style:none;padding:0;margin-bottom:22px}
-    .three li{padding:6px 0;border-top:1px solid var(--l);margin:0}
-    .three li.ed-addli{border-top:0;margin-left:0}
-    .three p{margin:0 0 10px}
-    .three .note{color:var(--m)}
-    .three .k.gap{margin-top:28px}
+    /* skills, then projects, education and interests */
+    .more{padding-top:0}
+    .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,40px)}
+    h3.k{font-size:17px;margin:0 0 6px;color:var(--a)}
+    .inline{list-style:none;padding:0}
+    .inline li{display:inline;margin:0}
+    .inline li+li::before{content:"\00a0· ";color:var(--m)}
+    .editing .inline li{display:block;margin:4px 0}
+    .editing .inline li+li::before{content:none}
+    .skills>.ed-add{grid-column:1/-1;justify-self:start}
+    .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);margin-top:clamp(32px,4vw,56px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--l)}
+    .row p{margin:0 0 10px}
+    .row .note{color:var(--m)}
 
-    /* closing band */
-    .close{background:var(--band);color:#eef2fb}
+    /* closing band: the fell and its rose rim return */
+    .close{position:relative;margin-top:clamp(40px,5vw,80px);background:var(--band);color:#eef2fb}
+    .ridge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(40px,5vw,80px);display:block}
     .close .quote{max-width:30ch;margin:0;font-size:clamp(24px,3vw,36px);line-height:1.3;letter-spacing:-.01em}
-    .close .c{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:28px}
-    .close a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--rose)}
+    .close .c{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-top:28px}
+    .close a{color:#fff}
     .close .copy{margin:36px 0 0;font-size:15px;color:#a9b7da}
 
     @media screen and (min-width:761px){.hero{padding-top:clamp(56px,8vh,96px)}}
-    @media screen and (max-width:760px){
-      .acts-wrap{position:static;padding:14px max(5vw,16px) 0}
-      .hero{min-height:0;padding-top:28px;padding-bottom:24px}
-      .scene svg{position:relative;height:240px}
-      .strip,.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .job,.earlier{grid-template-columns:minmax(0,1fr)}
+    @media screen and (min-width:761px) and (orientation:portrait){.hero{min-height:min(60vh,560px)}}
+    @media screen and (min-width:761px) and (max-width:1100px){
+      .job,.earlier{grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 24px}
+      .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .row>:last-child{grid-column:1/-1}
     }
-    @media screen and (max-width:480px){.strip,.three{grid-template-columns:minmax(0,1fr)}}
+    @media screen and (max-width:760px){
+      .acts-wrap{display:none}
+      .hero{min-height:0;padding-top:40px;padding-bottom:24px}
+      .scene svg{position:relative;height:180px}
+      .strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+      .strip .loc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 6px}
+      .strip .loc .lbl{display:inline}
+      .strip a.cell{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--l);border-radius:999px;font-weight:600}
+      .strip a.cell>span{display:none}
+      .strip a.cell::before{content:attr(data-act)}
+      .editing .strip{grid-template-columns:minmax(0,1fr)}
+      .skills,.row{grid-template-columns:minmax(0,1fr)}
+      .job,.earlier{display:flex;flex-direction:column;gap:0}
+      .job>div:last-child{display:contents}
+      .job h3{order:1}
+      .job .org{order:2;margin-bottom:0}
+      .job .when{order:3;margin:2px 0 10px}
+      .job .lead{order:4}
+      .job ul{order:5}
+      html:not(.editing) .job .when b,html:not(.editing) .job .when span{display:inline}
+      html:not(.editing) .job .when span::before{content:" · "}
+      .earlier .when{margin-bottom:8px}
+      .close .c{gap:4px 24px}
+      .close .c a{display:inline-flex;align-items:center;min-height:44px}
+      .close .pdf{margin-top:8px;min-height:44px}
+    }
 
-    /* Download PDF: a clean A4 page, no scene, light colours */
+    /* Print / Save as PDF: a clean A4 page, no scene, light colours */
     @media print{
       :root{color-scheme:light}
       @page{size:A4;margin:14mm 14mm 16mm}
       body{font-size:10.5pt;line-height:1.45;background:#fff}
       .band{padding:0}
       .scene{background:none;color:var(--i)}
-      .scene svg,.acts-wrap{display:none}
+      .scene svg,.acts-wrap,.ridge,.close .c{display:none}
       .hero{min-height:0;padding:0 0 8pt}
       h1{font-size:28pt;margin-bottom:6pt}
       .sum{color:#333;font-size:11pt;max-width:none}
-      .strip{padding:6pt 0 8pt;margin-bottom:10pt;font-size:9.5pt;grid-template-columns:repeat(4,auto);justify-content:space-between}
-      .strip div{overflow-wrap:normal}
-      .strip a{text-decoration:none}
-      h2{font-size:15pt;margin:8pt 0 6pt}
-      .job,.earlier{padding:8pt 0;gap:4pt 18pt;break-inside:avoid;grid-template-columns:9.5em minmax(0,1fr)}
+      .strip{padding:6pt 0 8pt;margin-bottom:10pt;font-size:9.5pt}
+      .strip a.cell .v{text-decoration:none}
+      h2{font-size:15pt;margin:8pt 0 6pt;break-after:avoid}
+      .job,.earlier{padding:8pt 0;gap:4pt 18pt;break-inside:avoid;grid-template-columns:11.5em minmax(0,1fr)}
+      .job>div:last-child,.earlier>div:last-child{max-width:none}
+      .when{font-size:9.5pt}
       .job h3{font-size:12pt}
+      h3.k{font-size:10.5pt;margin-bottom:2pt}
       li{margin:2pt 0}
-      .more{padding-top:10pt}
-      .three{gap:16pt}
-      .three li{padding:2pt 0}
-      .close{background:none;color:var(--i);padding-top:10pt;border-top:1px solid var(--l);break-inside:avoid}
+      .skills,.row{gap:10pt 16pt}
+      .skills>div,.row>div{break-inside:avoid}
+      .row{margin-top:12pt;padding-top:10pt}
+      .close{margin-top:12pt;background:none;color:var(--i);padding-top:10pt;border-top:1px solid var(--l);break-inside:avoid}
       .close .quote{font-size:12pt;max-width:none}
-      .close .c{margin-top:6pt;font-size:10.5pt}
-      .close a{color:var(--i);text-decoration:none}
       .close .copy{display:none}
     }
   </style>
@@ -128,9 +187,139 @@
   <!--
     The CV text lives in cv.json. This page reads it and draws the layout below.
     To edit in the browser, open https://cv.archiebutler.co.uk/#edit
+    Between the cv:start and cv:end marks is a static copy of the CV for readers
+    without JavaScript. The editor refreshes it each time you publish.
   -->
-  <div id="cv"><p class="loading">Loading CV…</p></div>
-  <noscript><p class="loading">This CV needs JavaScript. See <a href="https://archiebutler.co.uk">archiebutler.co.uk</a>.</p></noscript>
+  <div id="cv"><!--cv:start-->
+  <header class="scene" id="top">
+    <div class="acts-wrap"><nav class="in acts" aria-label="CV actions">
+      <a class="ghost" href="https://archiebutler.co.uk">Portfolio</a>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      <a class="pri" href="mailto:archie_butler@icloud.com">Email Archie</a>
+    </nav></div>
+    <div class="hero band"><div class="in">
+      <h1>Archie Butler</h1>
+      <p class="sum">Developer building bespoke CRM, AI and web tools for luxury travel, from itinerary and quoting systems to client and guide apps. Also an Arctic tour guide, lighting designer and drone filmmaker.</p>
+    </div></div>
+    <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--night)"></stop><stop offset="0.5" style="stop-color:var(--sky1)"></stop><stop offset="0.66" style="stop-color:var(--sky2)"></stop><stop offset="0.74" style="stop-color:var(--sky3)"></stop><stop offset="0.8" style="stop-color:var(--sky4)"></stop><stop offset="1" style="stop-color:var(--sky5)"></stop></linearGradient>
+          <linearGradient id="fell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fell1)"></stop><stop offset="1" style="stop-color:var(--fell2)"></stop></linearGradient>
+          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--snow1)"></stop><stop offset="1" style="stop-color:var(--g)"></stop></linearGradient>
+          <symbol id="spruce0" viewBox="0 0 100 300" overflow="visible">
+            <ellipse cx="58" cy="298" rx="52" ry="6" style="fill:var(--s-ground)"></ellipse>
+            <path d="M45 18L88 292H12Z" style="fill:var(--s-needle)"></path>
+            <path d="M36.9 39.4C40.1 27 46.3 26.6 49.9 44.5C47.3 38.5 44.7 36.1 43.4 37.5C41.4 38.9 38.8 36.8 36.9 39.4ZM36.3 71.9C41.2 54.5 50.6 54 56 76.8C52.1 70.2 48.1 66.8 46.1 68.8C43.2 70.7 39.2 67.8 36.3 71.9ZM26.3 98.7C35.1 82 51.7 81.4 61.4 103.6C54.4 101.8 47.4 97.6 43.9 100C38.6 102.4 31.6 98.8 26.3 98.7ZM23.5 128.7C33.9 109.5 53.8 108.8 65.2 128.1C56.9 133.4 48.5 128.3 44.4 131.3C38.1 134.2 29.8 129.8 23.5 128.7ZM15.5 159.4C30.2 137 58.3 136.2 74.6 162.5C62.8 165.1 50.9 159.1 45 162.5C36.2 165.9 24.3 160.8 15.5 159.4ZM11.1 187.8C28.2 164.5 60.5 163.5 79.2 187.9C65.6 196.7 52 189.8 45.2 193.8C35 197.7 21.4 191.8 11.1 187.8ZM18.3 219C35.2 192 67.3 190.9 85.9 220.9C72.4 228.3 58.9 220.6 52.1 225C42 229.4 28.5 222.8 18.3 219ZM10.3 252.5C29.1 219.5 64.6 218.3 85.2 252C70.3 259.9 55.3 251.3 47.8 256.3C36.5 261.1 21.6 253.8 10.3 252.5ZM-1.4 281.9C23.9 247 72 245.7 99.8 281C79.6 291.6 59.3 282.1 49.2 287.5C34 292.9 13.8 284.8 -1.4 281.9Z" transform="translate(5 4)" style="fill:var(--s-shade)"></path>
+            <path d="M36.9 39.4C40.1 27 46.3 26.6 49.9 44.5C47.3 38.5 44.7 36.1 43.4 37.5C41.4 38.9 38.8 36.8 36.9 39.4ZM36.3 71.9C41.2 54.5 50.6 54 56 76.8C52.1 70.2 48.1 66.8 46.1 68.8C43.2 70.7 39.2 67.8 36.3 71.9ZM26.3 98.7C35.1 82 51.7 81.4 61.4 103.6C54.4 101.8 47.4 97.6 43.9 100C38.6 102.4 31.6 98.8 26.3 98.7ZM23.5 128.7C33.9 109.5 53.8 108.8 65.2 128.1C56.9 133.4 48.5 128.3 44.4 131.3C38.1 134.2 29.8 129.8 23.5 128.7ZM15.5 159.4C30.2 137 58.3 136.2 74.6 162.5C62.8 165.1 50.9 159.1 45 162.5C36.2 165.9 24.3 160.8 15.5 159.4ZM11.1 187.8C28.2 164.5 60.5 163.5 79.2 187.9C65.6 196.7 52 189.8 45.2 193.8C35 197.7 21.4 191.8 11.1 187.8ZM18.3 219C35.2 192 67.3 190.9 85.9 220.9C72.4 228.3 58.9 220.6 52.1 225C42 229.4 28.5 222.8 18.3 219ZM10.3 252.5C29.1 219.5 64.6 218.3 85.2 252C70.3 259.9 55.3 251.3 47.8 256.3C36.5 261.1 21.6 253.8 10.3 252.5ZM-1.4 281.9C23.9 247 72 245.7 99.8 281C79.6 291.6 59.3 282.1 49.2 287.5C34 292.9 13.8 284.8 -1.4 281.9Z" style="fill:var(--s-snow)"></path>
+          </symbol><symbol id="spruce1" viewBox="0 0 100 300" overflow="visible">
+            <ellipse cx="58" cy="298" rx="52" ry="6" style="fill:var(--s-ground)"></ellipse>
+            <path d="M45 18L88 292H12Z" style="fill:var(--s-needle)"></path>
+            <path d="M40 41C43.4 27 49.8 26.6 53.5 39.1C50.8 38.5 48.1 36.1 46.7 37.5C44.7 38.9 42 36.8 40 41ZM33.4 68.9C37.6 51.4 45.5 51 50.1 74.1C46.7 66.7 43.4 63.4 41.7 65.3C39.2 67.1 35.9 64.4 33.4 68.9ZM26.7 92.7C34.8 75.9 50.1 75.3 58.9 94.3C52.5 94.8 46.1 90.8 42.8 93.1C38 95.3 31.5 91.9 26.7 92.7ZM29.8 121.6C39.6 100.3 58.3 99.7 69 127C61.2 122.9 53.3 118.1 49.4 120.8C43.5 123.6 35.7 119.5 29.8 121.6ZM14.9 146.6C29.4 124.8 56.9 124 72.8 148.5C61.2 151 49.6 145.4 43.8 148.6C35.2 151.8 23.6 147 14.9 146.6ZM13.2 170C30.1 149.2 62 148.3 80.5 173.7C67.1 179.1 53.6 172.8 46.9 176.4C36.8 180 23.3 174.6 13.2 170ZM16.4 200.9C33.5 173.7 65.8 172.7 84.6 199.7C71 207.2 57.3 200.1 50.5 204.2C40.3 208.2 26.6 202.1 16.4 200.9ZM6.6 226.6C27.8 198.1 68.2 197 91.5 230.2C74.5 235.3 57.6 227.4 49.1 231.9C36.3 236.5 19.3 229.7 6.6 226.6ZM8.4 249.4C27.8 222.6 64.6 221.3 86 261.1C70.5 263.4 54.9 254.8 47.2 259.7C35.6 264.7 20.1 257.2 8.4 249.4ZM-0.9 281.3C26 247 77 245.7 106.6 283.8C85.1 291.6 63.6 282.1 52.8 287.5C36.7 292.9 15.2 284.8 -0.9 281.3Z" transform="translate(5 4)" style="fill:var(--s-shade)"></path>
+            <path d="M40 41C43.4 27 49.8 26.6 53.5 39.1C50.8 38.5 48.1 36.1 46.7 37.5C44.7 38.9 42 36.8 40 41ZM33.4 68.9C37.6 51.4 45.5 51 50.1 74.1C46.7 66.7 43.4 63.4 41.7 65.3C39.2 67.1 35.9 64.4 33.4 68.9ZM26.7 92.7C34.8 75.9 50.1 75.3 58.9 94.3C52.5 94.8 46.1 90.8 42.8 93.1C38 95.3 31.5 91.9 26.7 92.7ZM29.8 121.6C39.6 100.3 58.3 99.7 69 127C61.2 122.9 53.3 118.1 49.4 120.8C43.5 123.6 35.7 119.5 29.8 121.6ZM14.9 146.6C29.4 124.8 56.9 124 72.8 148.5C61.2 151 49.6 145.4 43.8 148.6C35.2 151.8 23.6 147 14.9 146.6ZM13.2 170C30.1 149.2 62 148.3 80.5 173.7C67.1 179.1 53.6 172.8 46.9 176.4C36.8 180 23.3 174.6 13.2 170ZM16.4 200.9C33.5 173.7 65.8 172.7 84.6 199.7C71 207.2 57.3 200.1 50.5 204.2C40.3 208.2 26.6 202.1 16.4 200.9ZM6.6 226.6C27.8 198.1 68.2 197 91.5 230.2C74.5 235.3 57.6 227.4 49.1 231.9C36.3 236.5 19.3 229.7 6.6 226.6ZM8.4 249.4C27.8 222.6 64.6 221.3 86 261.1C70.5 263.4 54.9 254.8 47.2 259.7C35.6 264.7 20.1 257.2 8.4 249.4ZM-0.9 281.3C26 247 77 245.7 106.6 283.8C85.1 291.6 63.6 282.1 52.8 287.5C36.7 292.9 15.2 284.8 -0.9 281.3Z" style="fill:var(--s-snow)"></path>
+          </symbol><symbol id="spruce2" viewBox="0 0 100 300" overflow="visible">
+            <ellipse cx="58" cy="298" rx="52" ry="6" style="fill:var(--s-ground)"></ellipse>
+            <path d="M45 18L88 292H12Z" style="fill:var(--s-needle)"></path>
+            <path d="M35.1 42.5C38.6 27 45.3 26.6 49.2 44.8C46.4 38.5 43.5 36.1 42.1 37.5C40 38.9 37.2 36.8 35.1 42.5ZM34 66.6C39.7 49 50.5 48.5 56.7 61.1C52.2 63.9 47.6 60.7 45.4 62.5C41.9 64.3 37.4 61.6 34 66.6ZM34.8 88.1C42.3 71 56.6 70.5 64.8 86.4C58.8 89.2 52.8 85.3 49.8 87.5C45.3 89.7 39.3 86.4 34.8 88.1ZM27.8 109.6C37.2 93 54.9 92.3 65.2 116.8C57.7 114.5 50.2 109.9 46.5 112.5C40.9 115.1 33.4 111.2 27.8 109.6ZM29.8 136.4C40.2 115 60.1 114.3 71.6 137.2C63.3 139.8 54.9 134.5 50.7 137.5C44.4 140.5 36.1 136 29.8 136.4ZM24 162.6C36.3 137 59.8 136.2 73.4 162.9C63.5 165.1 53.6 159.1 48.7 162.5C41.3 165.9 31.4 160.8 24 162.6ZM14.4 186.8C31.7 159 64.5 158.1 83.5 182.6C69.7 190.3 55.9 183.7 49 187.5C38.6 191.3 24.8 185.6 14.4 186.8ZM14.4 205.3C32.4 181 66.6 179.9 86.4 213C72 215.7 57.6 208.3 50.4 212.5C39.6 216.7 25.2 210.4 14.4 205.3ZM4.3 229.3C24.8 203 63.8 201.8 86.3 235.5C69.9 240.9 53.5 232.9 45.3 237.5C33 242.1 16.6 235.2 4.3 229.3ZM8.3 252.6C29.2 225 68.9 223.8 91.9 256.1C75.2 266.3 58.5 257.5 50.1 262.5C37.6 267.5 20.9 260 8.3 252.6ZM8 281.5C30.6 247 73.6 245.7 98.4 283.5C80.4 291.6 62.3 282.1 53.2 287.5C39.7 292.9 21.6 284.8 8 281.5Z" transform="translate(5 4)" style="fill:var(--s-shade)"></path>
+            <path d="M35.1 42.5C38.6 27 45.3 26.6 49.2 44.8C46.4 38.5 43.5 36.1 42.1 37.5C40 38.9 37.2 36.8 35.1 42.5ZM34 66.6C39.7 49 50.5 48.5 56.7 61.1C52.2 63.9 47.6 60.7 45.4 62.5C41.9 64.3 37.4 61.6 34 66.6ZM34.8 88.1C42.3 71 56.6 70.5 64.8 86.4C58.8 89.2 52.8 85.3 49.8 87.5C45.3 89.7 39.3 86.4 34.8 88.1ZM27.8 109.6C37.2 93 54.9 92.3 65.2 116.8C57.7 114.5 50.2 109.9 46.5 112.5C40.9 115.1 33.4 111.2 27.8 109.6ZM29.8 136.4C40.2 115 60.1 114.3 71.6 137.2C63.3 139.8 54.9 134.5 50.7 137.5C44.4 140.5 36.1 136 29.8 136.4ZM24 162.6C36.3 137 59.8 136.2 73.4 162.9C63.5 165.1 53.6 159.1 48.7 162.5C41.3 165.9 31.4 160.8 24 162.6ZM14.4 186.8C31.7 159 64.5 158.1 83.5 182.6C69.7 190.3 55.9 183.7 49 187.5C38.6 191.3 24.8 185.6 14.4 186.8ZM14.4 205.3C32.4 181 66.6 179.9 86.4 213C72 215.7 57.6 208.3 50.4 212.5C39.6 216.7 25.2 210.4 14.4 205.3ZM4.3 229.3C24.8 203 63.8 201.8 86.3 235.5C69.9 240.9 53.5 232.9 45.3 237.5C33 242.1 16.6 235.2 4.3 229.3ZM8.3 252.6C29.2 225 68.9 223.8 91.9 256.1C75.2 266.3 58.5 257.5 50.1 262.5C37.6 267.5 20.9 260 8.3 252.6ZM8 281.5C30.6 247 73.6 245.7 98.4 283.5C80.4 291.6 62.3 282.1 53.2 287.5C39.7 292.9 21.6 284.8 8 281.5Z" style="fill:var(--s-snow)"></path>
+          </symbol>
+          <symbol id="spruceFar" viewBox="0 0 100 300" overflow="visible"><g style="fill:var(--tree-far)"><path d="M45 18L88 292H12Z"></path><path d="M36.9 39.4C40.1 27 46.3 26.6 49.9 44.5C47.3 38.5 44.7 36.1 43.4 37.5C41.4 38.9 38.8 36.8 36.9 39.4ZM36.3 71.9C41.2 54.5 50.6 54 56 76.8C52.1 70.2 48.1 66.8 46.1 68.8C43.2 70.7 39.2 67.8 36.3 71.9ZM26.3 98.7C35.1 82 51.7 81.4 61.4 103.6C54.4 101.8 47.4 97.6 43.9 100C38.6 102.4 31.6 98.8 26.3 98.7ZM23.5 128.7C33.9 109.5 53.8 108.8 65.2 128.1C56.9 133.4 48.5 128.3 44.4 131.3C38.1 134.2 29.8 129.8 23.5 128.7ZM15.5 159.4C30.2 137 58.3 136.2 74.6 162.5C62.8 165.1 50.9 159.1 45 162.5C36.2 165.9 24.3 160.8 15.5 159.4ZM11.1 187.8C28.2 164.5 60.5 163.5 79.2 187.9C65.6 196.7 52 189.8 45.2 193.8C35 197.7 21.4 191.8 11.1 187.8ZM18.3 219C35.2 192 67.3 190.9 85.9 220.9C72.4 228.3 58.9 220.6 52.1 225C42 229.4 28.5 222.8 18.3 219ZM10.3 252.5C29.1 219.5 64.6 218.3 85.2 252C70.3 259.9 55.3 251.3 47.8 256.3C36.5 261.1 21.6 253.8 10.3 252.5ZM-1.4 281.9C23.9 247 72 245.7 99.8 281C79.6 291.6 59.3 282.1 49.2 287.5C34 292.9 13.8 284.8 -1.4 281.9Z"></path></g></symbol>
+        </defs>
+        <rect width="1440" height="560" fill="url(#sky)"></rect>
+        <circle cx="960" cy="193.4" r="1.02" fill="#fff" opacity="0.41"></circle><circle cx="1310.1" cy="111.9" r="1.06" fill="#fff" opacity="0.68"></circle><circle cx="1322.4" cy="114" r="1.45" fill="#fff" opacity="0.62"></circle><circle cx="1352" cy="50.8" r="1.11" fill="#fff" opacity="0.65"></circle><circle cx="1295.1" cy="11.3" r="1.45" fill="#fff" opacity="0.53"></circle><circle cx="1402.8" cy="169.6" r="0.84" fill="#fff" opacity="0.56"></circle><circle cx="1403.1" cy="144.6" r="1.41" fill="#fff" opacity="0.59"></circle><circle cx="1397.8" cy="190.8" r="1.11" fill="#fff" opacity="0.47"></circle><circle cx="1361.8" cy="69.8" r="0.87" fill="#fff" opacity="0.45"></circle><circle cx="1165.7" cy="61.9" r="1.73" fill="#fff" opacity="0.58"></circle><circle cx="1310.1" cy="184.3" r="0.76" fill="#fff" opacity="0.44"></circle><circle cx="1229.1" cy="106.8" r="1.16" fill="#fff" opacity="0.40"></circle><circle cx="1396.3" cy="11.5" r="1.10" fill="#fff" opacity="0.47"></circle><circle cx="1278.9" cy="194.1" r="1.27" fill="#fff" opacity="0.38"></circle><circle cx="1154.7" cy="59.6" r="1.10" fill="#fff" opacity="0.51"></circle><circle cx="1119.6" cy="111.6" r="1.38" fill="#fff" opacity="0.42"></circle><circle cx="1395.1" cy="96.1" r="1.65" fill="#fff" opacity="0.62"></circle><circle cx="1264.5" cy="108.4" r="1.26" fill="#fff" opacity="0.64"></circle><circle cx="1411" cy="83.3" r="1.48" fill="#fff" opacity="0.43"></circle><circle cx="1241.7" cy="73.6" r="1.06" fill="#fff" opacity="0.50"></circle><circle cx="1341.5" cy="184.3" r="0.82" fill="#fff" opacity="0.71"></circle><circle cx="997.3" cy="85.4" r="0.87" fill="#fff" opacity="0.34"></circle><circle cx="1438.2" cy="46.2" r="1.40" fill="#fff" opacity="0.37"></circle><circle cx="1179.4" cy="124.5" r="0.85" fill="#fff" opacity="0.76"></circle><circle cx="849.2" cy="32.1" r="1.67" fill="#fff" opacity="0.75"></circle><circle cx="730.7" cy="9.9" r="0.71" fill="#fff" opacity="0.42"></circle><circle cx="73" cy="0.1" r="1.38" fill="#fff" opacity="0.42"></circle><circle cx="711.5" cy="17.6" r="1.46" fill="#fff" opacity="0.42"></circle><circle cx="846.8" cy="8.5" r="1.11" fill="#fff" opacity="0.75"></circle><circle cx="113.6" cy="17.6" r="0.70" fill="#fff" opacity="0.76"></circle><circle cx="611.5" cy="33.2" r="0.72" fill="#fff" opacity="0.75"></circle><circle cx="180.6" cy="34.9" r="1.32" fill="#fff" opacity="0.64"></circle><circle cx="255.6" cy="8" r="0.93" fill="#fff" opacity="0.58"></circle><circle cx="50.3" cy="27.7" r="1.47" fill="#fff" opacity="0.66"></circle>
+        <path d="M0 404 C180 350 330 372 470 342 C620 310 760 362 900 348 C1060 332 1200 306 1440 356 L1440 560 L0 560Z" style="fill:var(--fell-far);stroke:var(--rim)" stroke-width="2"></path>
+        <use href="#spruceFar" transform="translate(429 450.4) scale(0.215) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(471.5 451.6) scale(0.296) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(506.1 450.4) scale(0.324) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(540.5 461.9) scale(0.334) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(573.8 455) scale(0.235) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(608.1 460.6) scale(0.256) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(634.2 454.9) scale(0.324) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(675.1 454.2) scale(0.287) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(713.2 454) scale(0.302) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(742.6 452.4) scale(0.244) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(787.7 461.9) scale(0.289) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(820.7 461) scale(0.228) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(851.6 451.6) scale(0.270) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(885 459.3) scale(0.332) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(918.7 452.2) scale(0.263) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(948 458) scale(0.273) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(990.1 456.1) scale(0.306) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1021.5 459) scale(0.204) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1055.4 456.5) scale(0.228) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1098 453.5) scale(0.233) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1131.9 455.2) scale(0.211) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1168.9 459.9) scale(0.328) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1206.4 458.2) scale(0.334) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1225.5 459.1) scale(0.284) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1273 460.8) scale(0.205) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1297.4 451) scale(0.215) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1331.5 450.1) scale(0.285) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1382 452.3) scale(0.219) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1403.6 458.1) scale(0.234) translate(-50 -300)"></use><use href="#spruceFar" transform="translate(1443.2 461.9) scale(0.259) translate(-50 -300)"></use>
+        <path d="M0 462 C200 428 360 448 560 420 C760 392 900 438 1100 426 C1260 416 1360 404 1440 414 L1440 560 L0 560Z" fill="url(#fell)"></path>
+        <use href="#spruce0" transform="translate(80.2 535.7) scale(0.499) translate(-50 -300)"></use><use href="#spruce1" transform="translate(142.5 528.6) scale(0.466) translate(-50 -300)"></use><use href="#spruce2" transform="translate(224.2 537.7) scale(0.450) translate(-50 -300)"></use><use href="#spruce0" transform="translate(297.8 533.1) scale(0.444) translate(-50 -300)"></use><use href="#spruce1" transform="translate(346.3 534) scale(0.454) translate(-50 -300)"></use><use href="#spruce2" transform="translate(412.3 530.7) scale(0.549) translate(-50 -300)"></use>
+        <path d="M0 508 C260 488 520 512 760 496 C1000 480 1240 506 1440 490 L1440 560 L0 560Z" fill="url(#snow)"></path>
+        <path d="M40 560 C260 532 470 548 640 520 S900 498 1010 506" fill="none" style="stroke:var(--track)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></path>
+        <use href="#spruce1" transform="translate(740 540) scale(0.620) translate(-50 -300)"></use><use href="#spruce2" transform="translate(800 546) scale(0.880) translate(-50 -300)"></use><use href="#spruce0" transform="translate(880 552) scale(0.740) translate(-50 -300)"></use><use href="#spruce1" transform="translate(1105 550) scale(0.820) translate(-50 -300)"></use><use href="#spruce2" transform="translate(1180 556) scale(1.080) translate(-50 -300)"></use><use href="#spruce0" transform="translate(1275 552) scale(0.700) translate(-50 -300)"></use><use href="#spruce1" transform="translate(1360 556) scale(1.120) translate(-50 -300)"></use><use href="#spruce2" transform="translate(1000 562) scale(1.380) translate(-50 -300)"></use>
+      </svg>
+  </header>
+
+  <div class="band strip-band"><div class="in strip">
+    <div class="cell loc"><span class="lbl">Based in</span><span class="v">Marlborough, UK</span></div>
+    <a class="cell" href="mailto:archie_butler@icloud.com" data-act="Email" aria-label="Email: archie_butler@icloud.com"><span class="lbl">Email</span><span class="v">archie_butler@icloud.com</span></a>
+    <a class="cell" href="tel:+447419588849" data-act="Call" aria-label="Call: 07419 588849"><span class="lbl">Phone</span><span class="v">07419 588849</span></a>
+    <a class="cell" href="https://archiebutler.co.uk" data-act="Portfolio" aria-label="Portfolio: archiebutler.co.uk"><span class="lbl">Portfolio</span><span class="v">archiebutler.co.uk</span></a>
+  </div></div>
+
+  <main>
+    <section class="band" id="experience"><div class="in">
+      <h2>Experience</h2>
+      <div><article class="job">
+          <div class="when"><b>June&nbsp;2025&nbsp;– present</b><span>Luxury travel&nbsp;· <a href="https://noteworthy.co.uk">noteworthy.co.uk</a></span></div>
+          <div>
+            <h3>CRM &amp; Software Developer</h3>
+            <p class="org">NoteWorthy</p>
+            <p class="lead">Started as a Travel &amp; Data Executive; now build the in-house tooling the business runs on.</p>
+            <ul><li><span>Built a bespoke CRM layer on Salesforce: a drag-and-drop itinerary builder, live quoting with real-time margins, and one-click branded client proposals for web and print.</span></li><li><span>Developed booking-and-operations tooling (a traffic-light booking tracker, day notes, publish scheduling) so sales, proposals and operations work from one source of truth.</span></li><li><span>Created client- and guide-facing web apps: a magic-link mobile trip app for guests and a guide portal with a bookings dashboard and operational sheets.</span></li><li><span>Integrated AI to draft itineraries and proposals, and set up cloud media storage and secure, no-login share links.</span></li></ul>
+          </div>
+        </article><article class="job">
+          <div class="when"><b>November&nbsp;2025&nbsp;– April&nbsp;2026</b><span>Rovaniemi, Finland&nbsp;· winter season, on leave from NoteWorthy</span></div>
+          <div>
+            <h3>Arctic Tour Guide</h3>
+            <p class="org">Wild About Lapland</p>
+            
+            <ul><li><span>Led small groups on Arctic excursions: husky sledding, snowmobiling, snow-shoeing and aurora hunts.</span></li><li><span>Responsible for guest safety, briefings and storytelling in extreme cold, and for supporting guests with aurora and wildlife photography.</span></li><li><span>Vehicle, equipment and route preparation across changing winter conditions.</span></li></ul>
+          </div>
+        </article><article class="job">
+          <div class="when"><b>January&nbsp;2024&nbsp;– May&nbsp;2025</b><span><a href="https://theswanwilton.com">theswanwilton.com</a></span></div>
+          <div>
+            <h3>Front of House</h3>
+            <p class="org">The Swan, Wilton</p>
+            
+            <ul><li><span>Bar service, orders and food-running in a high-volume village pub.</span></li><li><span>Stock, cleanliness and consistently guest-first service.</span></li></ul>
+          </div>
+        </article></div>
+      <div class="earlier">
+        <div class="when"><h3>Earlier</h3></div>
+        <div><p><b><span>Lighting Lead</span>, <span>Theatre on the Hill, St John's School</span></b>,
+          <span>2021&nbsp;–&nbsp;June&nbsp;2025</span>. <span>Designed lighting for productions including <em>Les Misérables</em>, trained younger students, and ran rehearsals and shows on ETC desks.</span></p><p><b><span>Burbage Christmas Tree Sale</span></b>,
+          <span>2019&nbsp;–&nbsp;present</span>. <span>Set up card payments and trained the team to use them, and delivered trees; the event raises £20k+ annually for the community.</span></p><p><b><span>Cleaner</span>, <span>Burbage Scout Hut</span></b>,
+          <span>2022&nbsp;–&nbsp;2024</span>. <span>Weekly cleaning, supplies and key-holder duties.</span></p></div>
+      </div>
+    </div></section>
+
+    <section class="band more" id="skills"><div class="in">
+      <h2>Skills</h2>
+      <div class="skills"><div><h3 class="k">Software &amp; data</h3>
+          <ul class="inline"><li><span>Salesforce (LWC &amp; Apex)</span></li><li><span>HTML / CSS / JS</span></li><li><span>C#</span></li><li><span>AI integration</span></li><li><span>Cloudflare Workers</span></li><li><span>Web &amp; mobile apps</span></li><li><span>PC building</span></li></ul></div><div><h3 class="k">Travel &amp; operations</h3>
+          <ul class="inline"><li><span>Itinerary design</span></li><li><span>Bookings &amp; operations</span></li><li><span>Customer service</span></li><li><span>Tour guiding</span></li><li><span>Full driving licence</span></li></ul></div><div><h3 class="k">Creative &amp; technical</h3>
+          <ul class="inline"><li><span>Lighting design (ETC / DMX)</span></li><li><span>Drone videography</span></li><li><span>Video &amp; photo editing</span></li><li><span>DaVinci&nbsp;· Premiere&nbsp;· Lightroom</span></li></ul></div></div>
+      <div class="row">
+        <div>
+          <h2>Projects</h2>
+          <ul><li><span>Custom-built PCs and drones.</span></li><li><span>Iceland volcano drone film, 60k+ views.</span></li></ul>
+        </div>
+        <div>
+          <h2>Education</h2>
+          <div><p><b><span>A-levels</span></b><br><span>Economics, Computer Science and Physics.</span></p><p><b><span>EPQ (Extended Project Qualification)</span></b><br><span>The future security of AI and quantum computing.</span></p></div>
+          <p class="note">St John's School, Marlborough.</p>
+        </div>
+        <div>
+          <h2>Away from work</h2>
+          <p>Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland for hiking, fire-building and skiing.</p>
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="close band" id="contact">
+    <svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 80V52C180 30 330 46 490 30S780 46 940 38S1230 10 1440 34V80Z" style="fill:var(--band)"></path>
+      <path d="M0 52C180 30 330 46 490 30S780 46 940 38S1230 10 1440 34" fill="none" style="stroke:var(--rose)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <div class="in">
+      <p class="quote">Happiest building something useful, whether that's a CRM that saves a travel team hours, a lighting rig for a full-scale musical, or a drone shot no one else got.</p>
+      <div class="c">
+        <a href="mailto:archie_butler@icloud.com">archie_butler@icloud.com</a>
+        <a href="tel:+447419588849">07419 588849</a>
+        <a href="https://archiebutler.co.uk">archiebutler.co.uk</a>
+        <button type="button" class="pdf" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <p class="copy">© 2026 Archie Butler</p>
+    </div>
+  </footer><!--cv:end--></div>
 
   <script>
   {
@@ -162,16 +351,17 @@
         });
         return out;
       };
-      return walk(t.content).replace(/[\s ]+/g, ' ').trim();
+      return walk(t.content).replace(/[\s ]+/g, ' ').trim();
     }
     CV.clean = clean;
 
-    // F = one editable field. In view mode, empty optional fields disappear.
+    // F = one editable field. In view mode, empty optional fields disappear;
+    // show() reshapes the text and fmt() adds markup (both view mode only).
     function F(path, o = {}) {
-      const { tag = 'span', cls = '', rich = false, ph = '', opt = false, attrs = '', show } = o;
+      const { tag = 'span', cls = '', rich = false, ph = '', opt = false, attrs = '', show, fmt } = o;
       const v = get(CV.data, path) ?? '';
       if (!CV.editing && opt && !has(v)) return '';
-      const body = rich ? clean(v) : esc(!CV.editing && show ? show(v) : v);
+      const body = rich ? clean(v) : CV.editing ? esc(v) : (fmt || (s => s))(esc(show ? show(v) : v));
       const ed = CV.editing ? ` data-k="${esc(path)}"${rich ? ' data-rich' : ''} data-ph="${esc(ph)}"` : '';
       return `<${tag}${cls ? ` class="${cls}"` : ''}${ed}${attrs}>${body}</${tag}>`;
     }
@@ -186,61 +376,101 @@
     };
     const prettyUrl = u => String(u).replace(/^https?:\/\//, '').replace(/\/$/, '');
     const href = u => /^https?:/i.test(u) ? u : 'https://' + u;
+    const tel = p => 'tel:' + String(p).replace(/[^\d+]/g, '').replace(/^0/, '+44');
+    // Short date ranges never break; long ones break only after the dash.
+    const nb = v => {
+      const glue = t => t.replace(/ /g, '\u00a0'), [from, to] = String(v).split(' – ');
+      return to == null || String(v).length <= 16 ? glue(String(v)) : `${glue(from)}\u00a0– ${glue(to)}`;
+    };
+    // A middot inside a value stays with the word before it, so no line starts with one.
+    const dot = v => String(v).replace(/ · /g, '\u00a0· ');
+    // Web addresses in plain detail lines become links.
+    const linkify = s => s.replace(/(^|[\s(])((?:[a-z0-9-]+\.)+[a-z]{2,})(?=$|[\s),;])/gi, (m, pre, host) => `${pre}<a href="https://${host}">${host}</a>`);
 
     // The winter scene: snow-loaded spruce under the polar-night blue hour.
     function scene() {
       let s = 7;
       const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-      const stars = Array.from({ length: 34 }, () => `<circle cx="${(rnd() * 1440).toFixed(0)}" cy="${(rnd() * 190).toFixed(0)}" r="${(0.7 + rnd() * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.3 + rnd() * 0.5).toFixed(2)}"/>`).join('');
-      const tree = (x, y, k, o = 1) => `<use href="#spruce" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)}) translate(-50 -300)" opacity="${o}"/>`;
+      const n = x => +x.toFixed(1);
+      // Stars keep to the right and the very top, clear of the name and headline.
+      const stars = Array.from({ length: 34 }, (_, i) => {
+        const x = i < 24 ? 960 + rnd() * 480 : rnd() * 960, y = i < 24 ? rnd() * 210 : rnd() * 36;
+        return `<circle cx="${n(x)}" cy="${n(y)}" r="${(0.7 + rnd() * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.3 + rnd() * 0.5).toFixed(2)}"/>`;
+      }).join('');
+      // Three spruce shapes: each tier a drooping clump of snow, dark needles showing between.
+      const kinds = [0, 1, 2].map(v => {
+        let t = 97 + v * 31;
+        const r = () => (t = t * 16807 % 2147483647) / 2147483647;
+        const tiers = 9 + v, lean = (r() - 0.5) * 10;
+        let d = '';
+        for (let k = 0; k < tiers; k++) {
+          const f = k / (tiers - 1), y = 34 + f * 240, w = 4 + f * 38 + r() * 11 * (.3 + f), h = 7 + f * 20;
+          const cx = 50 + lean * (1 - f) + (r() - 0.5) * 8, dl = 2 + r() * 7, dr = 3 + r() * 11;
+          d += `M${n(cx - w)} ${n(y + dl)}C${n(cx - w * .5)} ${n(y - h)} ${n(cx + w * .45)} ${n(y - h * 1.05)} ${n(cx + w)} ${n(y + dr)}`
+            + `C${n(cx + w * .6)} ${n(y + h * .65)} ${n(cx + w * .2)} ${n(y + h * .3)} ${n(cx)} ${n(y + h * .5)}`
+            + `C${n(cx - w * .3)} ${n(y + h * .7)} ${n(cx - w * .7)} ${n(y + h * .4)} ${n(cx - w)} ${n(y + dl)}Z`;
+        }
+        return { lean, d };
+      });
+      const syms = kinds.map(({ lean, d }, v) => `<symbol id="spruce${v}" viewBox="0 0 100 300" overflow="visible">
+            <ellipse cx="58" cy="298" rx="52" ry="6" style="fill:var(--s-ground)"/>
+            <path d="M${n(50 + lean)} 18L88 292H12Z" style="fill:var(--s-needle)"/>
+            <path d="${d}" transform="translate(5 4)" style="fill:var(--s-shade)"/>
+            <path d="${d}" style="fill:var(--s-snow)"/>
+          </symbol>`).join('');
+      const tree = (id, x, y, k) => `<use href="#${id}" transform="translate(${n(x)} ${n(y)}) scale(${k.toFixed(3)}) translate(-50 -300)"/>`;
       let far = '', near = '';
-      for (let i = 0; i < 30; i++) far += tree(420 + i * 35 + rnd() * 18, 450 + rnd() * 12, 0.2 + rnd() * 0.14, 0.6);
-      for (let i = 0; i < 6; i++) near += tree(60 + i * 70 + rnd() * 30, 528 + rnd() * 10, 0.42 + rnd() * 0.2);
+      for (let i = 0; i < 30; i++) far += tree('spruceFar', 420 + i * 35 + rnd() * 18, 450 + rnd() * 12, 0.2 + rnd() * 0.14);
+      for (let i = 0; i < 6; i++) near += tree('spruce' + (i % 3), 60 + i * 70 + rnd() * 30, 528 + rnd() * 10, 0.42 + rnd() * 0.2);
       const right = [[740, 540, 0.62], [800, 546, 0.88], [880, 552, 0.74], [1105, 550, 0.82], [1180, 556, 1.08], [1275, 552, 0.7], [1360, 556, 1.12], [1000, 562, 1.38]]
-        .map(([x, y, k]) => tree(x, y, k)).join('');
-      const lumps = [[270, 46, 30], [235, 40, 28], [201, 35, 26], [169, 30, 24], [140, 26, 22], [112, 21, 19], [88, 17, 16], [66, 13, 14], [47, 9, 11], [33, 6, 8]];
+        .map(([x, y, k], i) => tree('spruce' + ((i + 1) % 3), x, y, k)).join('');
+      const stop = (o, c) => `<stop offset="${o}" style="stop-color:var(${c})"/>`;
       return `<svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#132449"/><stop offset=".5" stop-color="#2a4480"/><stop offset=".66" stop-color="#5f74ae"/>
-            <stop offset=".74" stop-color="#a6a6d0"/><stop offset=".8" stop-color="#ecb6aa"/><stop offset="1" stop-color="#f6cdb8"/>
-          </linearGradient>
-          <linearGradient id="fell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2d8ef"/><stop offset="1" stop-color="#b3bde0"/></linearGradient>
-          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2fb"/><stop offset="1" stop-color="#d8dff1"/></linearGradient>
-          <symbol id="spruce" viewBox="0 0 100 300" overflow="visible">
-            <ellipse cx="58" cy="298" rx="52" ry="6" fill="#aab5da" opacity=".7"/>
-            <path d="M50 16 L90 292 L10 292 Z" fill="#2d3f66"/>
-            ${lumps.map(([y, rx, ry]) => `<ellipse cx="54" cy="${y + 3}" rx="${rx}" ry="${ry}" fill="#b4bfe1"/>`).join('')}
-            ${lumps.map(([y, rx, ry]) => `<ellipse cx="47" cy="${y}" rx="${(rx * 0.9).toFixed(1)}" ry="${(ry * 0.92).toFixed(1)}" fill="#f2f5fc"/>`).join('')}
-          </symbol>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">${stop(0, '--night')}${stop(.5, '--sky1')}${stop(.66, '--sky2')}${stop(.74, '--sky3')}${stop(.8, '--sky4')}${stop(1, '--sky5')}</linearGradient>
+          <linearGradient id="fell" x1="0" y1="0" x2="0" y2="1">${stop(0, '--fell1')}${stop(1, '--fell2')}</linearGradient>
+          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">${stop(0, '--snow1')}${stop(1, '--g')}</linearGradient>
+          ${syms}
+          <symbol id="spruceFar" viewBox="0 0 100 300" overflow="visible"><g style="fill:var(--tree-far)"><path d="M${n(50 + kinds[0].lean)} 18L88 292H12Z"/><path d="${kinds[0].d}"/></g></symbol>
         </defs>
         <rect width="1440" height="560" fill="url(#sky)"/>
         ${stars}
-        <path d="M0 404 C180 350 330 372 470 342 C620 310 760 362 900 348 C1060 332 1200 306 1440 356 L1440 560 L0 560Z" fill="#a9b3da" stroke="#f3cfc2" stroke-width="2"/>
+        <path d="M0 404 C180 350 330 372 470 342 C620 310 760 362 900 348 C1060 332 1200 306 1440 356 L1440 560 L0 560Z" style="fill:var(--fell-far);stroke:var(--rim)" stroke-width="2"/>
         ${far}
         <path d="M0 462 C200 428 360 448 560 420 C760 392 900 438 1100 426 C1260 416 1360 404 1440 414 L1440 560 L0 560Z" fill="url(#fell)"/>
         ${near}
         <path d="M0 508 C260 488 520 512 760 496 C1000 480 1240 506 1440 490 L1440 560 L0 560Z" fill="url(#snow)"/>
-        <path d="M40 560 C260 532 470 548 640 520 S900 498 1010 506" fill="none" stroke="#c3cce6" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <path d="M40 560 C260 532 470 548 640 520 S900 498 1010 506" fill="none" style="stroke:var(--track)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
         ${right}
       </svg>`;
     }
 
-    CV.render = function render() {
-      const d = CV.data;
-      const show = p => CV.editing || has(get(d, p));
+    CV.html = function html() {
+      const d = CV.data, ed = CV.editing;
+      const show = p => ed || has(get(d, p));
       const mail = ` href="mailto:${esc(d.email)}"`;
       const web = ` href="${esc(href(d.website || ''))}"`;
+      const call = ` href="${esc(tel(d.phone || ''))}"`;
+      const first = esc(String(d.name || '').trim().split(/\s+/)[0]);
+
+      // A contact detail: one tappable link when viewing, label and editable value when editing.
+      const cell = (key, lbl, act, attrs, o = {}) => {
+        if (!show(key)) return '';
+        const v = F(key, { cls: 'v', ph: lbl, ...o });
+        if (ed) return `<div class="cell"><span class="lbl">${lbl}</span>${v}</div>`;
+        const text = o.show ? o.show(get(d, key)) : get(d, key);
+        return `<a class="cell"${attrs} data-act="${act}" aria-label="${act}: ${esc(text)}"><span class="lbl">${lbl}</span>${v}</a>`;
+      };
 
       const jobs = (d.experience || []).map((j, i) => {
         const p = 'experience.' + i;
         return `<article class="job"${item(p)}>
-          <div class="when">${F(p + '.dates', { tag: 'b', ph: 'Dates' })}${F(p + '.detail', { opt: true, ph: 'Place or detail (optional)' })}</div>
+          <div class="when">${F(p + '.dates', { tag: 'b', ph: 'Dates', show: nb })}${F(p + '.detail', { opt: true, ph: 'Place or detail (optional)', show: dot, fmt: linkify })}</div>
           <div>
             ${F(p + '.role', { tag: 'h3', ph: 'Role' })}
             ${F(p + '.org', { tag: 'p', cls: 'org', ph: 'Organisation' })}
             ${F(p + '.lead', { tag: 'p', cls: 'lead', rich: true, opt: true, ph: 'One-line intro (optional)' })}
-            ${(j.points || []).length || CV.editing ? `<ul${list(p + '.points', 'Add bullet', '')}>${(j.points || []).map((_, k) =>
+            ${(j.points || []).length || ed ? `<ul${list(p + '.points', 'Add bullet', '')}>${(j.points || []).map((_, k) =>
               `<li${item(`${p}.points.${k}`)}>${F(`${p}.points.${k}`, { rich: true, ph: 'What you did' })}</li>`).join('')}</ul>` : ''}
           </div>
         </article>`;
@@ -249,14 +479,14 @@
       const earlier = (d.earlier || []).map((e, i) => {
         const p = 'earlier.' + i;
         return `<p${item(p)}><b>${join(', ', [[p + '.role', { ph: 'Role (optional)' }], [p + '.org', { ph: 'Organisation' }]])}</b>,
-          ${F(p + '.dates', { ph: 'Dates' })}. ${F(p + '.text', { rich: true, ph: 'What you did' })}</p>`;
+          ${F(p + '.dates', { ph: 'Dates', show: nb })}. ${F(p + '.text', { rich: true, ph: 'What you did' })}</p>`;
       }).join('');
 
       const skills = (d.skills || []).map((g, i) => {
         const p = 'skills.' + i;
         return `<div${item(p)}>${F(p + '.name', { tag: 'h3', cls: 'k', ph: 'Group name' })}
-          <ul${list(p + '.items', 'Add skill', '')}>${(g.items || []).map((_, k) =>
-            `<li${item(`${p}.items.${k}`)}>${F(`${p}.items.${k}`, { ph: 'Skill' })}</li>`).join('')}</ul></div>`;
+          <ul class="inline"${list(p + '.items', 'Add skill', '')}>${(g.items || []).map((_, k) =>
+            `<li${item(`${p}.items.${k}`)}>${F(`${p}.items.${k}`, { ph: 'Skill', show: dot })}</li>`).join('')}</ul></div>`;
       }).join('');
 
       const edu = (d.education || []).map((e, i) => {
@@ -267,11 +497,12 @@
       const projects = (d.projects || []).map((_, i) =>
         `<li${item('projects.' + i)}>${F('projects.' + i, { rich: true, ph: 'Project' })}</li>`).join('');
 
-      root.innerHTML = `
+      return `
   <header class="scene" id="top">
     <div class="acts-wrap"><nav class="in acts" aria-label="CV actions">
-      ${d.website ? `<a href="${esc(href(d.website))}">Portfolio</a>` : ''}
-      <button type="button" onclick="window.print()">Download PDF</button>
+      ${d.website ? `<a class="ghost"${web}>Portfolio</a>` : ''}
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      ${d.email ? `<a class="pri"${mail}>Email ${first}</a>` : ''}
     </nav></div>
     <div class="hero band"><div class="in">
       ${F('name', { tag: 'h1', ph: 'Your name' })}
@@ -280,53 +511,72 @@
     ${scene()}
   </header>
 
-  <div class="band" style="padding-block:22px"><div class="in strip">
-    ${show('location') ? `<div><span class="lbl">Based in</span>${F('location', { ph: 'Location' })}</div>` : ''}
-    ${show('email') ? `<div><span class="lbl">Email</span>${F('email', { tag: 'a', ph: 'Email', attrs: mail })}</div>` : ''}
-    ${show('phone') ? `<div><span class="lbl">Phone</span>${F('phone', { ph: 'Phone' })}</div>` : ''}
-    ${show('website') ? `<div><span class="lbl">Portfolio</span>${F('website', { tag: 'a', ph: 'Website', show: prettyUrl, attrs: web })}</div>` : ''}
+  <div class="band strip-band"><div class="in strip">
+    ${show('location') ? `<div class="cell loc"><span class="lbl">Based in</span>${F('location', { cls: 'v', ph: 'Location' })}</div>` : ''}
+    ${cell('email', 'Email', 'Email', mail)}
+    ${cell('phone', 'Phone', 'Call', call)}
+    ${cell('website', 'Portfolio', 'Portfolio', web, { show: prettyUrl })}
   </div></div>
 
   <main>
     <section class="band" id="experience"><div class="in">
       ${label('experience', 'Experience', { tag: 'h2' })}
       <div${list('experience', 'Add role', { org: '', role: '', dates: '', detail: '', lead: '', points: [''] })}>${jobs}</div>
-      ${earlier || CV.editing ? `<div class="earlier">
-        <div class="when">${label('earlier', 'Earlier', { tag: 'b' })}</div>
+      ${earlier || ed ? `<div class="earlier">
+        <div class="when">${label('earlier', 'Earlier', { tag: 'h3' })}</div>
         <div${list('earlier', 'Add earlier role', { org: '', role: '', dates: '', text: '' })}>${earlier}</div>
       </div>` : ''}
     </div></section>
 
-    <section class="band more" id="skills" style="padding-top:0"><div class="in three">
-      <div>
-        ${label('skills', 'Skills', { tag: 'h2' })}
-        <div${list('skills', 'Add skill group', { name: '', items: [''] })}>${skills}</div>
+    <section class="band more" id="skills"><div class="in">
+      ${label('skills', 'Skills', { tag: 'h2' })}
+      <div class="skills"${list('skills', 'Add skill group', { name: '', items: [''] })}>${skills}</div>
+      <div class="row">
+        ${projects || ed ? `<div>
+          ${label('projects', 'Projects', { tag: 'h2' })}
+          <ul${list('projects', 'Add project', '')}>${projects}</ul>
+        </div>` : ''}
+        <div>
+          ${label('education', 'Education', { tag: 'h2' })}
+          <div${list('education', 'Add qualification', { name: '', detail: '' })}>${edu}</div>
+          ${F('school', { tag: 'p', cls: 'note', opt: true, ph: 'School (optional)' })}
+        </div>
+        ${show('interests') ? `<div>
+          ${label('interests', 'Away from work', { tag: 'h2' })}
+          ${F('interests', { tag: 'p', rich: true, ph: 'What you do away from work' })}
+        </div>` : ''}
       </div>
-      <div>
-        ${label('education', 'Education', { tag: 'h2' })}
-        <div${list('education', 'Add qualification', { name: '', detail: '' })}>${edu}</div>
-        ${F('school', { tag: 'p', cls: 'note', opt: true, ph: 'School (optional)' })}
-        ${projects || CV.editing ? `${label('projects', 'Projects', { tag: 'h3', cls: 'k gap' })}
-          <ul${list('projects', 'Add project', '')}>${projects}</ul>` : ''}
-      </div>
-      ${show('interests') ? `<div>
-        ${label('interests', 'Away from work', { tag: 'h2' })}
-        ${F('interests', { tag: 'p', rich: true, ph: 'What you do away from work' })}
-      </div>` : ''}
     </div></section>
   </main>
 
-  <footer class="close band" id="contact"><div class="in">
-    ${F('about', { tag: 'p', cls: 'quote', rich: true, opt: true, ph: 'A closing line about you (optional)' })}
-    <div class="c">
-      ${show('email') ? F('email', { tag: 'a', ph: 'Email', attrs: mail }) : ''}
-      ${show('phone') ? F('phone', { ph: 'Phone' }) : ''}
-      ${show('website') ? F('website', { tag: 'a', ph: 'Website', show: prettyUrl, attrs: web }) : ''}
+  <footer class="close band" id="contact">
+    <svg class="ridge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 80V52C180 30 330 46 490 30S780 46 940 38S1230 10 1440 34V80Z" style="fill:var(--band)"/>
+      <path d="M0 52C180 30 330 46 490 30S780 46 940 38S1230 10 1440 34" fill="none" style="stroke:var(--rose)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="in">
+      ${F('about', { tag: 'p', cls: 'quote', rich: true, opt: true, ph: 'A closing line about you (optional)' })}
+      <div class="c">
+        ${show('email') ? F('email', { tag: 'a', ph: 'Email', attrs: mail }) : ''}
+        ${show('phone') ? F('phone', { tag: 'a', ph: 'Phone', attrs: call }) : ''}
+        ${show('website') ? F('website', { tag: 'a', ph: 'Website', show: prettyUrl, attrs: web }) : ''}
+        <button type="button" class="pdf" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <p class="copy">© ${new Date().getFullYear()} ${esc(d.name)}</p>
     </div>
-    <p class="copy">© ${new Date().getFullYear()} ${esc(d.name)}</p>
-  </div></footer>`;
+  </footer>`;
+    };
 
-      document.title = `${d.name} — CV`;
+    CV.render = function render() {
+      root.innerHTML = CV.html();
+      document.title = `${CV.data.name} · CV`;
+    };
+    // The page as a visitor sees it, without editing marks. The editor saves this
+    // into index.html on publish, so readers without JavaScript get the whole CV.
+    CV.staticHtml = function staticHtml() {
+      const was = CV.editing;
+      CV.editing = false;
+      try { return CV.html(); } finally { CV.editing = was; }
     };
 
     const wantsEdit = () => location.hash === '#edit' || new URLSearchParams(location.search).has('edit');
@@ -341,7 +591,10 @@
     fetch('cv.json', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(data => { CV.data = data; CV.render(); loadEditor(); })
-      .catch(() => { root.innerHTML = '<p class="loading">The CV couldn’t load. Please refresh the page.</p>'; });
+      .catch(() => {
+        // The static copy is still showing, so only say something if there isn't one.
+        if (!root.querySelector('.scene')) root.innerHTML = '<p class="loading">The CV couldn’t load. Please refresh the page, or visit <a href="https://archiebutler.co.uk">archiebutler.co.uk</a>.</p>';
+      });
   }
   </script>
 </body>
