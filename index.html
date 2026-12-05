@@ -111,6 +111,7 @@
     .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);margin-top:clamp(32px,4vw,56px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--l)}
     .row p{margin:0 0 10px}
     .row .note{color:var(--m)}
+    .k.gap{margin-top:20px}
 
     /* closing band: the fell and its rose rim return */
     .close{position:relative;margin-top:clamp(40px,5vw,80px);background:var(--band);color:#eef2fb}
@@ -293,12 +294,14 @@
         </div>
         <div>
           <h2>Education</h2>
-          <div><p><b><span>A-levels</span></b><br><span>Economics, Computer Science and Physics.</span></p><p><b><span>EPQ (Extended Project Qualification)</span></b><br><span>The future security of AI and quantum computing.</span></p></div>
-          <p class="note">St John's School, Marlborough.</p>
+          <div><p><b><span>Banking and Finance, undergraduate</span></b><br><span>Manchester Metropolitan University, in progress.</span></p><p><b><span>A-levels</span></b><br><span>Economics, Computer Science and Physics.</span></p><p><b><span>EPQ (Extended Project Qualification)</span></b><br><span>The future security of AI and quantum computing.</span></p></div>
+          <p class="note">A-levels and EPQ at St John's School, Marlborough.</p>
         </div>
         <div>
           <h2>Away from work</h2>
           <p>Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland for hiking, fire-building and skiing.</p>
+          <h3 class="k gap">Places I’ve been</h3>
+          <ul class="inline"><li><span>USA&nbsp;(Florida, Las&nbsp;Vegas, Charlotte)</span></li><li><span>Germany</span></li><li><span>Iceland</span></li><li><span>Finland</span></li><li><span>Norway</span></li><li><span>Sweden</span></li><li><span>Greece</span></li><li><span>France</span></li><li><span>Tenerife</span></li><li><span>Costa&nbsp;Rica</span></li><li><span>Thailand</span></li><li><span>Dubai</span></li></ul>
         </div>
       </div>
     </div></section>
@@ -384,6 +387,8 @@
     };
     // A middot inside a value stays with the word before it, so no line starts with one.
     const dot = v => String(v).replace(/ · /g, '\u00a0· ');
+    // A place name stays on one line; lists inside brackets may still break after a comma.
+    const place = v => String(v).replace(/([^,]) /g, '$1\u00a0');
     // Web addresses in plain detail lines become links.
     const linkify = s => s.replace(/(^|[\s(])((?:[a-z0-9-]+\.)+[a-z]{2,})(?=$|[\s),;])/gi, (m, pre, host) => `${pre}<a href="https://${host}">${host}</a>`);
 
@@ -494,6 +499,9 @@
         return `<p${item(p)}><b>${F(p + '.name', { ph: 'Qualification' })}</b><br>${F(p + '.detail', { ph: 'Subjects or detail' })}</p>`;
       }).join('');
 
+      const places = (d.places || []).map((_, i) =>
+        `<li${item('places.' + i)}>${F('places.' + i, { ph: 'Place', show: place })}</li>`).join('');
+
       const projects = (d.projects || []).map((_, i) =>
         `<li${item('projects.' + i)}>${F('projects.' + i, { rich: true, ph: 'Project' })}</li>`).join('');
 
@@ -541,9 +549,11 @@
           <div${list('education', 'Add qualification', { name: '', detail: '' })}>${edu}</div>
           ${F('school', { tag: 'p', cls: 'note', opt: true, ph: 'School (optional)' })}
         </div>
-        ${show('interests') ? `<div>
+        ${show('interests') || places ? `<div>
           ${label('interests', 'Away from work', { tag: 'h2' })}
-          ${F('interests', { tag: 'p', rich: true, ph: 'What you do away from work' })}
+          ${F('interests', { tag: 'p', rich: true, opt: true, ph: 'What you do away from work' })}
+          ${places || ed ? `${label('places', 'Places I’ve been', { tag: 'h3', cls: 'k gap' })}
+          <ul class="inline"${list('places', 'Add place', '')}>${places}</ul>` : ''}
         </div>` : ''}
       </div>
     </div></section>

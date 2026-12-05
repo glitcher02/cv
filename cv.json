@@ -98,6 +98,10 @@
   ],
   "education": [
     {
+      "name": "Banking and Finance, undergraduate",
+      "detail": "Manchester Metropolitan University, in progress."
+    },
+    {
       "name": "A-levels",
       "detail": "Economics, Computer Science and Physics."
     },
@@ -106,12 +110,26 @@
       "detail": "The future security of AI and quantum computing."
     }
   ],
-  "school": "St John's School, Marlborough.",
+  "school": "A-levels and EPQ at St John's School, Marlborough.",
   "projects": [
     "Custom-built PCs and drones.",
     "Iceland volcano drone film, 60k+ views."
   ],
   "interests": "Photography, travel, technology and engineering. Frequent winter trips to Finnish Lapland for hiking, fire-building and skiing.",
+  "places": [
+    "USA (Florida, Las Vegas, Charlotte)",
+    "Germany",
+    "Iceland",
+    "Finland",
+    "Norway",
+    "Sweden",
+    "Greece",
+    "France",
+    "Tenerife",
+    "Costa Rica",
+    "Thailand",
+    "Dubai"
+  ],
   "about": "Happiest building something useful, whether that's a CRM that saves a travel team hours, a lighting rig for a full-scale musical, or a drone shot no one else got.",
   "labels": {
     "experience": "Experience",
@@ -119,6 +137,7 @@
     "skills": "Skills",
     "education": "Education",
     "projects": "Projects",
-    "interests": "Away from work"
+    "interests": "Away from work",
+    "places": "Places I’ve been"
   }
 }
